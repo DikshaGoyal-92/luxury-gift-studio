@@ -229,11 +229,10 @@ export default function FestiveBannerAndLeads({ onShowToast }) {
           <button
             type="button"
             onClick={() => setActiveSubTab('banner')}
-            className={`px-3.5 py-1.5 text-xs font-semibold rounded-md transition cursor-pointer border-none ${
-              activeSubTab === 'banner'
-                ? 'bg-white text-gray-900 shadow-xs'
-                : 'bg-transparent text-gray-600 hover:text-black'
-            }`}
+            className={`px-3.5 py-1.5 text-xs font-semibold rounded-md transition cursor-pointer border-none ${activeSubTab === 'banner'
+              ? 'bg-white text-gray-900 shadow-xs'
+              : 'bg-transparent text-gray-600 hover:text-black'
+              }`}
           >
             Banner Configuration
           </button>
@@ -241,11 +240,10 @@ export default function FestiveBannerAndLeads({ onShowToast }) {
           <button
             type="button"
             onClick={() => setActiveSubTab('leads')}
-            className={`px-3.5 py-1.5 text-xs font-semibold rounded-md transition cursor-pointer border-none flex items-center gap-1.5 ${
-              activeSubTab === 'leads'
-                ? 'bg-white text-gray-900 shadow-xs'
-                : 'bg-transparent text-gray-600 hover:text-black'
-            }`}
+            className={`px-3.5 py-1.5 text-xs font-semibold rounded-md transition cursor-pointer border-none flex items-center gap-1.5 ${activeSubTab === 'leads'
+              ? 'bg-white text-gray-900 shadow-xs'
+              : 'bg-transparent text-gray-600 hover:text-black'
+              }`}
           >
             <span>Customer Inquiries</span>
             <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-400 text-gray-950">
@@ -357,11 +355,10 @@ export default function FestiveBannerAndLeads({ onShowToast }) {
                         key={preset.name}
                         type="button"
                         onClick={() => handleSelectPreset(preset.url)}
-                        className={`p-2 rounded-lg text-left text-xs transition border cursor-pointer ${
-                          isSelected
-                            ? 'bg-amber-50 border-amber-400 text-amber-900 font-semibold'
-                            : 'bg-white border-gray-200 text-gray-700 hover:border-gray-300'
-                        }`}
+                        className={`p-2 rounded-lg text-left text-xs transition border cursor-pointer ${isSelected
+                          ? 'bg-amber-50 border-amber-400 text-amber-900 font-semibold'
+                          : 'bg-white border-gray-200 text-gray-700 hover:border-gray-300'
+                          }`}
                       >
                         <div className="line-clamp-1">{preset.name}</div>
                       </button>
@@ -399,14 +396,12 @@ export default function FestiveBannerAndLeads({ onShowToast }) {
                 <button
                   type="button"
                   onClick={() => setBannerConfig({ ...bannerConfig, is_active: bannerConfig.is_active ? 0 : 1 })}
-                  className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors cursor-pointer ${
-                    bannerConfig.is_active ? 'bg-black' : 'bg-gray-300'
-                  }`}
+                  className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors cursor-pointer ${bannerConfig.is_active ? 'bg-black' : 'bg-gray-300'
+                    }`}
                 >
                   <span
-                    className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white transition-transform ${
-                      bannerConfig.is_active ? 'translate-x-[18px]' : 'translate-x-[2px]'
-                    }`}
+                    className={`inline-block h-3.5 w-3.5 transform rounded-full bg-white transition-transform ${bannerConfig.is_active ? 'translate-x-[18px]' : 'translate-x-[2px]'
+                      }`}
                   />
                 </button>
               </div>
@@ -698,17 +693,16 @@ export default function FestiveBannerAndLeads({ onShowToast }) {
                           <select
                             value={inq.status || 'New'}
                             onChange={(e) => handleStatusChange(inq.id, e.target.value)}
-                            className={`text-xs font-semibold px-2.5 py-1 rounded-md border cursor-pointer ${
-                              inq.status === 'New'
-                                ? 'bg-amber-50 text-amber-800 border-amber-300'
-                                : inq.status === 'Contacted'
+                            className={`text-xs font-semibold px-2.5 py-1 rounded-md border cursor-pointer ${inq.status === 'New'
+                              ? 'bg-amber-50 text-amber-800 border-amber-300'
+                              : inq.status === 'Contacted'
                                 ? 'bg-blue-50 text-blue-800 border-blue-300'
                                 : inq.status === 'Proposal Sent'
-                                ? 'bg-purple-50 text-purple-800 border-purple-300'
-                                : inq.status === 'Converted'
-                                ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
-                                : 'bg-gray-100 text-gray-700 border-gray-300'
-                            }`}
+                                  ? 'bg-purple-50 text-purple-800 border-purple-300'
+                                  : inq.status === 'Converted'
+                                    ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
+                                    : 'bg-gray-100 text-gray-700 border-gray-300'
+                              }`}
                           >
                             <option value="New">New</option>
                             <option value="Contacted">Contacted</option>

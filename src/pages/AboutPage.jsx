@@ -8,6 +8,7 @@ import {
   Gift,
   ShieldCheck,
   CheckCircle2,
+  ChevronRight,
   Building,
   MapPin,
   Quote
@@ -141,49 +142,61 @@ export default function AboutPage() {
 
       <Header />
 
-      <main className="flex-1 py-10 md:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14 sm:space-y-16">
+      {/* Top Left-Aligned Breadcrumb Bar (matching category pages) */}
+      <div className="border-b border-[#2D4737] bg-[#182C20]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs sm:text-sm text-stone-400 overflow-x-auto">
+            <Link to="/" className="hover:text-[#D4AF37] transition font-medium whitespace-nowrap no-underline text-stone-300">
+              Home
+            </Link>
+            <ChevronRight className="w-3.5 h-3.5 text-stone-500 shrink-0" />
+            <span className="text-[#D4AF37] font-semibold whitespace-nowrap">
+              Company's Profile
+            </span>
+          </nav>
+        </div>
+      </div>
 
-          {/* 1. Hero & Breadcrumb Section */}
-          <div className="text-center max-w-3xl mx-auto space-y-4">
-            <div className="flex items-center justify-center gap-2 text-xs uppercase tracking-widest mb-2 font-semibold opacity-75">
-              <Link to="/" className="hover:opacity-100 no-underline transition" style={{ color: t.subTextColor }}>
-                Home
-              </Link>
-              <span>/</span>
-              <span style={{ color: t.accentColor }} className="font-bold">Company's Profile</span>
+      {/* Hero Banner */}
+      <section
+        className="relative overflow-hidden py-8 sm:py-11 border-b border-[#2D4737]"
+        style={{ backgroundColor: '#1C3024' }}
+      >
+        <div
+          className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full opacity-20 blur-3xl"
+          style={{ background: 'radial-gradient(circle, #D4AF37 0%, transparent 70%)' }}
+        />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+            <div className="max-w-3xl">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#223B2D] border border-[#2D4737] text-[#D4AF37] text-[11px] font-bold tracking-widest uppercase mb-3 shadow-2xs">
+                <Sparkles className="w-3 h-3 text-[#D4AF37]" />
+                <span>New Modi Enterprises • Since 1993</span>
+              </div>
+              <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white leading-tight m-0">
+                A Legacy of Creativity,{' '}
+                <span className="text-[#D4AF37]">Quality &amp; Trust.</span>
+              </h1>
+              <p className="mt-3 text-stone-300 text-sm sm:text-base max-w-2xl leading-relaxed m-0">
+                We run an esteemed firm for Corporate Gifting under the name{' '}
+                <strong className="text-white">'Modi Enterprises'</strong>. Established in{' '}
+                <strong className="text-[#FFE082]">1993</strong>, Modi Enterprises began its journey with a vision to transform ideas into meaningful products and memorable gifting experiences.
+              </p>
             </div>
 
-            <div
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full shadow-xs transition-all duration-300"
-              style={{
-                backgroundColor: t.badgeBg,
-                color: t.badgeText,
-                border: `1px solid ${t.badgeBorder}`
-              }}
-            >
-              <Sparkles className="w-3.5 h-3.5" style={{ color: t.accentColor }} />
-              <span className="text-[11px] sm:text-xs font-bold tracking-[0.16em] uppercase">
-                New Modi Enterprises • Since 1993
+            <div className="shrink-0 flex flex-wrap items-center gap-3">
+              <span className="px-4 py-2 rounded-full bg-[#223B2D] border border-[#D4AF37]/40 text-[#FFE082] text-xs sm:text-sm font-semibold shadow-xs">
+                Corporate Gifting • Est. 1993
               </span>
             </div>
-
-            <h1
-              className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight leading-tight transition-colors duration-300"
-              style={{ color: t.headingColor }}
-            >
-              A Legacy of Creativity, <span style={{ color: t.accentColor }}>Quality &amp; Trust.</span>
-            </h1>
-
-            <p
-              className="text-sm sm:text-base leading-relaxed font-normal transition-colors duration-300"
-              style={{ color: t.subTextColor }}
-            >
-              We run an esteemed firm for Corporate Gifting under the name <strong>'Modi Enterprises'</strong>. Established in <strong>1993</strong>, Modi Enterprises began its journey with a vision to transform ideas into meaningful products and memorable gifting experiences.
-            </p>
           </div>
+        </div>
+      </section>
 
-          {/* 2. Brand Story & In-House Capabilities Card */}
+      <main className="flex-1 py-8 sm:py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-14">
+
+          {/* 1. Brand Story & In-House Capabilities Card */}
           <section
             id="story-heritage-section"
             className="rounded-3xl p-6 sm:p-10 lg:p-12 shadow-lg relative overflow-hidden transition-all duration-500 hover:shadow-xl"
@@ -273,21 +286,48 @@ export default function AboutPage() {
               {/* Right Column: Visual Brand Card & 4 Key Highlights */}
               <div className="lg:col-span-5 space-y-4">
                 <div
-                  className="relative rounded-2xl overflow-hidden shadow-md group"
-                  style={{ border: `1px solid ${t.cardBorder}` }}
+                  className="relative rounded-2xl overflow-hidden shadow-md group p-5 flex flex-col justify-between min-h-[256px]"
+                  style={{
+                    background: 'linear-gradient(135deg, #15241B 0%, #223B2D 100%)',
+                    border: `1px solid ${t.badgeBorder}`
+                  }}
                 >
-                  <img
-                    src="/images/gift_logo.jpeg"
-                    alt="Modi Enterprises Showcase"
-                    className="w-full h-64 sm:h-72 object-cover object-center group-hover:scale-105 transition-transform duration-700"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent flex flex-col justify-end p-6">
-                    <span className="text-xs font-bold uppercase tracking-widest mb-1" style={{ color: t.accentColor }}>
-                      Established in 1993
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      className="text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-full"
+                      style={{
+                        backgroundColor: 'rgba(212, 175, 55, 0.14)',
+                        color: '#FFE082',
+                        border: '1px solid rgba(212, 175, 55, 0.35)'
+                      }}
+                    >
+                      Established 1993
                     </span>
-                    <h3 className="text-white font-serif text-xl font-bold">
-                      New Modi Enterprises
-                    </h3>
+                    <span className="text-[11px] font-semibold text-stone-300 uppercase tracking-wider">
+                      Patiala, Punjab
+                    </span>
+                  </div>
+
+                  <div className="my-4 bg-white rounded-xl p-4 shadow-inner flex items-center justify-center">
+                    <img
+                      src="/images/gift_logo.jpeg"
+                      alt="Modi Enterprises Showcase"
+                      className="h-28 sm:h-32 w-auto object-contain group-hover:scale-105 transition-transform duration-500"
+                    />
+                  </div>
+
+                  <div className="flex items-center justify-between gap-2 pt-1 border-t border-white/10">
+                    <div>
+                      <span className="text-[11px] font-bold uppercase tracking-widest block" style={{ color: '#D4AF37' }}>
+                        Under One Roof
+                      </span>
+                      <h3 className="text-white font-serif text-lg sm:text-xl font-bold m-0">
+                        New Modi Enterprises
+                      </h3>
+                    </div>
+                    <span className="text-[11px] text-stone-300 font-medium text-right">
+                      Gifting • Design • Print
+                    </span>
                   </div>
                 </div>
 
@@ -329,7 +369,7 @@ export default function AboutPage() {
             </div>
           </section>
 
-          {/* 3. Our Core Strengths */}
+          {/* 2. Our Core Strengths */}
           <section id="pillars-section" className="space-y-8 text-center">
             <div className="max-w-2xl mx-auto space-y-2">
               <span
@@ -384,7 +424,7 @@ export default function AboutPage() {
             </div>
           </section>
 
-          {/* 4. Capabilities & Who We Serve */}
+          {/* 3. Capabilities & Who We Serve */}
           <section
             id="craft-perfection-section"
             className="rounded-3xl p-6 sm:p-10 lg:p-12 shadow-lg space-y-8 transition-all duration-500"
@@ -453,7 +493,7 @@ export default function AboutPage() {
             </div>
           </section>
 
-          {/* 5. Our Philosophy & Sign-Off */}
+          {/* 4. Our Philosophy & Sign-Off */}
           <section
             id="founder-quote-section"
             className="relative text-center max-w-4xl mx-auto py-10 px-6 sm:px-12 rounded-3xl shadow-xl transition-all duration-500"

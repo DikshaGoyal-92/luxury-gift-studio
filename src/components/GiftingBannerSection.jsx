@@ -104,8 +104,7 @@ export default function GiftingBannerSection() {
       const res = await apiService.submitGiftingInquiry(payload);
       if (res && res.success) {
         setSubmittedData({
-          ...formData,
-          inquiryId: res.inquiryId || res.inquiry?.id
+          ...formData
         });
         setShowSuccessModal(true);
         setFormData({
@@ -231,7 +230,7 @@ export default function GiftingBannerSection() {
         />
 
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 p-6 sm:p-8 lg:p-12 items-center">
-          
+
           {/* Left Column: Heading, Subheading & Trust Badges */}
           <div className="lg:col-span-6 flex flex-col justify-center space-y-5 text-left">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full w-fit bg-[#D4AF37]/15 border border-[#D4AF37]/50 backdrop-blur-md shadow-xs">
@@ -337,11 +336,8 @@ export default function GiftingBannerSection() {
                     className="max-w-md mx-auto rounded-xl p-4 text-left border border-white/10 text-xs space-y-2.5"
                     style={{ background: 'rgba(255, 255, 255, 0.04)' }}
                   >
-                    <div className="text-[10px] uppercase font-bold text-[#FFE082] tracking-wider border-b border-white/10 pb-1.5 flex items-center justify-between">
+                    <div className="text-[10px] uppercase font-bold text-[#FFE082] tracking-wider border-b border-white/10 pb-1.5">
                       <span>Inquiry Summary</span>
-                      {submittedData.inquiryId && (
-                        <span className="text-slate-400">ID #{submittedData.inquiryId}</span>
-                      )}
                     </div>
                     <div className="flex justify-between text-slate-300">
                       <span>Client Name:</span>
@@ -566,13 +562,8 @@ export default function GiftingBannerSection() {
               className="rounded-xl p-4 text-left border border-white/10 text-xs space-y-2 mb-5"
               style={{ background: 'rgba(255, 255, 255, 0.05)' }}
             >
-              <div className="text-[11px] uppercase font-bold text-[#FFE082] tracking-wider border-b border-white/10 pb-1.5 flex items-center justify-between">
+              <div className="text-[11px] uppercase font-bold text-[#FFE082] tracking-wider border-b border-white/10 pb-1.5">
                 <span>Inquiry Confirmation</span>
-                {submittedData.inquiryId && (
-                  <span className="text-white font-bold bg-[#F4C95D]/20 px-2 py-0.5 rounded border border-[#F4C95D]/40">
-                    ID #{submittedData.inquiryId}
-                  </span>
-                )}
               </div>
               <div className="flex justify-between text-slate-300 pt-1">
                 <span>Contact Number:</span>
