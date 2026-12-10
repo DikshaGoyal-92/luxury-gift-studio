@@ -224,7 +224,7 @@ app.get(/^\/(?!api\/).*/, (req, res, next) => {
 app.use(errorHandler);
 
 const server = app.listen(PORT, () => {
-  console.log(`The Gift Studio server running on port ${PORT}`);
+  console.log(`Modi Creations server running on port ${PORT}`);
 });
 
 server.on('error', (error) => {

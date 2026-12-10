@@ -1,7 +1,7 @@
 {
   "name": "luxury-gift-studio-api",
   "version": "1.0.0",
-  "description": "Backend API for The Gift Studio E-Commerce Platform",
+  "description": "Backend API for Modi Creations E-Commerce Platform",
   "main": "server.js",
   "type": "module",
   "scripts": {

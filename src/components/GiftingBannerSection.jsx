@@ -185,29 +185,30 @@ export default function GiftingBannerSection() {
   return (
     <section
       id="custom-gifting-banner"
-      className="w-full my-6 sm:my-10"
+      className="w-full my-8 sm:my-12"
       style={{
         maxWidth: '1360px',
-        margin: '28px auto',
-        padding: '0 24px',
+        margin: '32px auto',
+        padding: '0 20px',
         boxSizing: 'border-box'
       }}
     >
       <div
-        className="relative overflow-hidden rounded-2xl transition-all duration-500"
+        className="relative overflow-hidden rounded-2xl sm:rounded-3xl transition-all duration-500"
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
         style={{
           background: '#0d0d0d',
-          minHeight: '520px',
-          border: '1px solid rgba(244, 201, 93, 0.35)',
-          boxShadow: '0 20px 50px rgba(0, 0, 0, 0.25)'
+          minHeight: '560px',
+          border: '1px solid rgba(212, 175, 55, 0.4)',
+          boxShadow: '0 24px 60px rgba(0, 0, 0, 0.35)'
         }}
       >
+        {/* Dynamic Admin-Configured Background Image */}
         <div
           className="absolute inset-0 w-full h-full pointer-events-none transition-transform duration-700 ease-out"
           style={{
-            transform: isHovered ? 'scale(1.03)' : 'scale(1)',
+            transform: isHovered ? 'scale(1.02)' : 'scale(1)',
             backgroundImage: `url("${bgImageUrl}")`,
             backgroundPosition: 'center',
             backgroundSize: 'cover',
@@ -215,22 +216,25 @@ export default function GiftingBannerSection() {
           }}
         />
 
+        {/* High-visibility luxury atmospheric overlay */}
         <div
           className="absolute inset-0 pointer-events-none transition-opacity duration-300"
           style={{
-            background: `linear-gradient(90deg, rgba(10, 10, 14, ${Math.min(0.85, overlayOpacity * 1.15)}) 0%, rgba(10, 10, 14, ${overlayOpacity * 0.55}) 50%, rgba(10, 10, 14, ${overlayOpacity * 0.25}) 100%)`
+            background: `linear-gradient(to right, rgba(15, 27, 20, ${Math.min(0.92, overlayOpacity * 1.15)}) 0%, rgba(15, 27, 20, ${overlayOpacity * 0.72}) 42%, rgba(15, 27, 20, ${overlayOpacity * 0.45}) 75%, rgba(15, 27, 20, ${Math.min(0.85, overlayOpacity * 0.95)}) 100%)`
           }}
         />
 
+        {/* Ambient gold radial glow */}
         <div
-          className="absolute -top-32 -left-32 w-96 h-96 rounded-full pointer-events-none opacity-25 blur-3xl"
-          style={{ background: 'radial-gradient(circle, #F4C95D 0%, transparent 70%)' }}
+          className="absolute -top-32 -left-32 w-96 h-96 rounded-full pointer-events-none opacity-20 blur-3xl"
+          style={{ background: 'radial-gradient(circle, #D4AF37 0%, transparent 70%)' }}
         />
 
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 p-6 sm:p-8 lg:p-12 items-center">
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 p-6 sm:p-8 lg:p-12 items-center">
           
-          <div className="lg:col-span-5 flex flex-col justify-center space-y-5 text-left">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full w-fit bg-[#F4C95D]/10 border border-[#F4C95D]/40 backdrop-blur-md shadow-xs">
+          {/* Left Column: Heading, Subheading & Trust Badges */}
+          <div className="lg:col-span-6 flex flex-col justify-center space-y-5 text-left">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full w-fit bg-[#D4AF37]/15 border border-[#D4AF37]/50 backdrop-blur-md shadow-xs">
               <Sparkles className="w-3.5 h-3.5 text-[#FFE082]" />
               <span className="text-[11px] font-bold tracking-[0.14em] text-[#FFE082] uppercase">
                 {bannerConfig.eyebrow || 'BESPOKE GIFTING & BULK ORDERS'}
@@ -238,7 +242,7 @@ export default function GiftingBannerSection() {
             </div>
 
             <h2
-              className="font-heading font-bold tracking-tight leading-[1.15]"
+              className="font-heading font-bold tracking-tight leading-[1.18]"
               style={{
                 fontSize: 'clamp(2rem, 3.2vw, 2.75rem)',
                 textShadow: '0 2px 14px rgba(0, 0, 0, 0.75)'
@@ -294,15 +298,16 @@ export default function GiftingBannerSection() {
             </div>
           </div>
 
-          <div className="lg:col-span-7">
+          {/* Right Column: Custom Quote Inquiry Form */}
+          <div className="lg:col-span-6">
             <div
-              className="rounded-2xl p-6 sm:p-8 transition-all duration-300"
+              className="rounded-2xl p-5 sm:p-7 transition-all duration-300"
               style={{
                 backdropFilter: 'blur(16px)',
                 WebkitBackdropFilter: 'blur(16px)',
-                background: 'rgba(15, 15, 20, 0.78)',
-                border: '1px solid rgba(255, 255, 255, 0.14)',
-                boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 20px 45px rgba(0, 0, 0, 0.45)'
+                background: 'rgba(18, 32, 24, 0.82)',
+                border: '1px solid rgba(212, 175, 55, 0.35)',
+                boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 20px 45px rgba(0, 0, 0, 0.45)'
               }}
             >
               {submittedData ? (
@@ -452,12 +457,12 @@ export default function GiftingBannerSection() {
                       Message / Requirements
                     </label>
                     <textarea
-                      rows="3"
+                      rows="2"
                       placeholder="Tell us about your occasion, quantity, budget, or custom hamper preferences..."
                       value={formData.message}
                       onChange={(e) => handleChange('message', e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-lg text-xs text-white placeholder-slate-300/75 bg-white/[0.06] border border-white/25 focus:border-[#F4C95D] focus:bg-white/[0.1] focus:outline-none transition-all duration-200 hover:border-white/40 resize-y"
-                      onFocus={(e) => (e.target.style.boxShadow = '0 0 0 3px rgba(244, 201, 93, 0.2)')}
+                      className="w-full px-3.5 py-2 rounded-lg text-xs text-white placeholder-slate-300/80 bg-black/30 border border-white/25 focus:border-[#D4AF37] focus:bg-black/40 focus:outline-none transition-all duration-200 hover:border-white/40 resize-y"
+                      onFocus={(e) => (e.target.style.boxShadow = '0 0 0 3px rgba(212, 175, 55, 0.25)')}
                       onBlur={(e) => (e.target.style.boxShadow = 'none')}
                     />
                   </div>

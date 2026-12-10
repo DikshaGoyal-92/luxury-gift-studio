@@ -416,7 +416,7 @@ export default function DiwaliHampersPage({
 
                   <div className="p-4 flex flex-col flex-1">
                     <div className="text-[11px] font-bold text-gray-400 tracking-widest uppercase mb-1">
-                      {product.brand || 'THE GIFT STUDIO'}
+                      {product.brand || 'MODI CREATIONS'}
                     </div>
 
                     <h3
@@ -506,7 +506,7 @@ export default function DiwaliHampersPage({
           <div className="text-sm text-gray-600 leading-relaxed space-y-4 text-left sm:text-center">
             <p>
               Diwali is the pinnacle celebration of light overcoming darkness, prosperity welcoming good fortune,
-              and heartfelt bonds renewed across families, friends, and corporate associates. At The Gift Studio,
+              and heartfelt bonds renewed across families, friends, and corporate associates. At Modi Creations,
               every Diwali gift hamper is hand-assembled to reflect timeless Indian festive rituals combined with
               contemporary luxury aesthetics.
             </p>
@@ -522,7 +522,7 @@ export default function DiwaliHampersPage({
                 <p>
                   Enjoy seamless pan-India delivery, earliest next-day delivery options across major cities, and custom
                   festive greetings to make every gift an unforgettable experience. Light up every home and heart with
-                  thoughtful indulgence from The Gift Studio.
+                  thoughtful indulgence from Modi Creations.
                 </p>
               </div>
             )}

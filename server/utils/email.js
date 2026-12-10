@@ -148,12 +148,12 @@ export const sendCustomerConfirmation = async (contactData) => {
 
       to: contactData.email,
 
-      subject: "We have received your message - The Gift Studio",
+      subject: "We have received your message - Modi Creations",
 
       text: `
 Hi ${contactData.name},
 
-Thank you for contacting The Gift Studio.
+Thank you for contacting Modi Creations.
 
 We have received your message and our team will review it.
 
@@ -167,13 +167,13 @@ ${contactData.message}
 Our team will get back to you as soon as possible.
 
 Regards,
-The Gift Studio Team
+Modi Creations Team
       `.trim(),
 
       html: `
         <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
 
-          <h2>Thank you for contacting The Gift Studio!</h2>
+          <h2>Thank you for contacting Modi Creations!</h2>
 
           <p>Hi ${name},</p>
 
@@ -196,7 +196,7 @@ The Gift Studio Team
 
           <p>
             Regards,<br />
-            The Gift Studio Team
+            Modi Creations Team
           </p>
 
         </div>
@@ -299,7 +299,7 @@ View Lead in Admin Dashboard: ${dashboardUrl}
       html: `
         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; line-height: 1.6; color: #111; max-width: 620px; margin: 0 auto; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.06);">
           <div style="background: #0d0d12; padding: 26px 30px; border-bottom: 3px solid #F4C95D;">
-            <div style="font-size: 11px; font-weight: 700; letter-spacing: 2px; color: #F4C95D; text-transform: uppercase;">The Gift Studio • Admin Alert</div>
+            <div style="font-size: 11px; font-weight: 700; letter-spacing: 2px; color: #F4C95D; text-transform: uppercase;">Modi Creations • Admin Alert</div>
             <h1 style="color: #ffffff; margin: 6px 0 0; font-size: 22px; font-weight: 700;">🎁 New Custom Hamper Lead</h1>
             <p style="color: #94a3b8; margin: 4px 0 0; font-size: 13px;">A prospective client submitted a bespoke gifting request</p>
           </div>
@@ -363,34 +363,36 @@ export const sendGiftingInquiryCustomerConfirmation = async (inquiryData) => {
     await mailer.sendMail({
       from: process.env.EMAIL_FROM || process.env.SMTP_USER,
       to: inquiryData.email,
-      subject: "We’ve Received Your Custom Hamper Request ✨ | The Gift Studio",
+      subject: "We’ve Received Your Custom Hamper Request ✨ | Modi Creations",
       text: `
 Dear ${inquiryData.name},
 
-Thank you for choosing The Gift Studio for your bespoke gifting celebration!
+Thank you for choosing us for your corporate gifting requirements! We truly appreciate your trust and the opportunity to serve your organisation. We are pleased to begin preparing your order with great care and attention to every detail.
 
-We have successfully received your custom gifting inquiry:
+Every step is being handled with dedication to ensure the best experience. Our team is committed to delivering your order with quality, creativity and perfection. Thank you for being a valuable part of our journey!
+
+Your Inquiry Summary:
 - Client Name: ${inquiryData.name}
 - Delivery Location: ${inquiryData.city_pincode}
 ${inquiryData.message ? `- Requirements / Message: ${inquiryData.message}\n` : ''}
-Our bespoke gifting concierge team is already reviewing your preferences and will connect with you via phone and WhatsApp shortly with tailor-made hamper catalogs, gourmet pairings, and pricing proposals.
-
-If you have urgent requirements, feel free to reply directly to this email.
-
 Warm regards,
-The Gift Studio Concierge Team
+Modi Enterprises
+Focal Point Industrial Area, Block E46, New Modi Enterprises, Patiala, Punjab. 147001
       `.trim(),
       html: `
         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; line-height: 1.6; color: #2d3748; max-width: 600px; margin: 0 auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.06);">
           <div style="background: #0d0d12; padding: 32px 30px; border-bottom: 3px solid #F4C95D; text-align: center;">
             <div style="font-size: 11px; font-weight: 700; letter-spacing: 3px; color: #F4C95D; text-transform: uppercase; margin-bottom: 6px;">Bespoke Luxury Curation</div>
-            <h1 style="color: #ffffff; margin: 0; font-size: 24px; font-weight: 700; letter-spacing: 1px;">THE GIFT STUDIO</h1>
+            <h1 style="color: #ffffff; margin: 0; font-size: 24px; font-weight: 700; letter-spacing: 1px;">MODI CREATIONS</h1>
             <p style="color: #cbd5e1; margin: 6px 0 0; font-size: 13px;">Artisanal Gourmet Hampers & Personalized Keepsakes</p>
           </div>
           <div style="padding: 32px 30px;">
             <h2 style="color: #0f172a; font-size: 19px; margin-top: 0; font-weight: 700;">Dear ${name},</h2>
+            <p style="color: #475569; font-size: 14px; margin-bottom: 16px;">
+              Thank you for choosing us for your corporate gifting requirements! We truly appreciate your trust and the opportunity to serve your organisation. We are pleased to begin preparing your order with great care and attention to every detail.
+            </p>
             <p style="color: #475569; font-size: 14px; margin-bottom: 20px;">
-              Thank you for reaching out to us. We have received your custom gifting request, and our bespoke gifting concierge is already preparing a tailor-made curation for your special occasion.
+              Every step is being handled with dedication to ensure the best experience. Our team is committed to delivering your order with quality, creativity and perfection. Thank you for being a valuable part of our journey!
             </p>
 
             <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; margin: 24px 0;">
@@ -412,14 +414,10 @@ The Gift Studio Concierge Team
               </table>
             </div>
 
-            <p style="color: #475569; font-size: 14px; margin-bottom: 24px;">
-              Our gifting specialist will connect with you shortly with bespoke catalog recommendations, artisanal gourmet selections, and personalized packaging options.
-            </p>
-
             <div style="padding-top: 24px; border-top: 1px solid #e2e8f0; font-size: 13px; color: #64748b;">
               Warm regards,<br>
-              <strong style="color: #0f172a; font-size: 14px;">The Gift Studio Concierge Team</strong><br>
-              <span style="font-size: 12px; color: #94a3b8;">Mumbai • Delhi • Bengaluru • Pan-India Delivery</span>
+              <strong style="color: #0f172a; font-size: 14px;">Modi Enterprises</strong><br>
+              <span style="font-size: 12px; color: #94a3b8;">Focal Point Industrial Area, Block E46, New Modi Enterprises, Patiala, Punjab. 147001</span>
             </div>
           </div>
         </div>
@@ -446,9 +444,9 @@ export const sendSubscriptionWelcomeEmail = async (subscriberEmail, req = null) 
     await mailer.sendMail({
       from: fromAddress,
       to: subscriberEmail,
-      subject: "Welcome to The Gift Studio ✨ | Exclusive Curations & Offers",
+      subject: "Welcome to Modi Creations ✨ | Exclusive Curations & Offers",
       text: `
-Welcome to The Gift Studio!
+Welcome to Modi Creations!
 
 Thank you for subscribing to our newsletter. You're now on the list to receive:
 - Early access to seasonal & festive hampers
@@ -457,11 +455,11 @@ Thank you for subscribing to our newsletter. You're now on the list to receive:
 - Members-only promotional offers & new arrivals
 
 Explore our latest luxury collections online anytime:
-https://thegiftstudio.com
+${clientUrl}
 
 Warm regards,
-The Gift Studio Team
-Mumbai • Delhi • Bengaluru • Pan-India Delivery
+Modi Creations Team
+Patiala • Punjab • Pan-India Delivery
       `.trim(),
       html: `
         <div style="font-family: 'Helvetica Neue', Arial, sans-serif; line-height: 1.6; color: #2d3748; max-width: 600px; margin: 0 auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.06);">
@@ -471,7 +469,7 @@ Mumbai • Delhi • Bengaluru • Pan-India Delivery
               The Art of Luxury Gifting
             </div>
             <h1 style="color: #ffffff; margin: 0; font-size: 26px; font-weight: 700; letter-spacing: 1.5px; font-family: 'Georgia', serif;">
-              THE GIFT STUDIO
+              MODI CREATIONS
             </h1>
             <p style="color: #cbd5e1; margin: 8px 0 0; font-size: 13px; font-style: italic;">
               Premium Hampers • Artisanal Confectionery • Memorable Keepsakes
@@ -515,9 +513,9 @@ Mumbai • Delhi • Bengaluru • Pan-India Delivery
 
             <!-- Footer Signoff -->
             <div style="padding-top: 24px; border-top: 1px solid #e2e8f0; font-size: 12px; color: #64748b; text-align: center; line-height: 1.6;">
-              <strong style="color: #0f172a; font-size: 13px;">The Gift Studio</strong><br>
+              <strong style="color: #0f172a; font-size: 13px;">Modi Creations</strong><br>
               Curated Hampers For Every Celebration<br>
-              <span style="color: #94a3b8;">Mumbai • Delhi • Bengaluru • Hyderabad • Pan-India Delivery</span>
+              <span style="color: #94a3b8;">Patiala • Punjab • Pan-India Delivery</span>
             </div>
           </div>
         </div>

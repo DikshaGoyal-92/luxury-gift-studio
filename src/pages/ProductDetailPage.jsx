@@ -14,6 +14,7 @@ import {
 } from '../components/FaIcons';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import SEO from '../components/SEO';
 import resolveImageUrl, { parseGalleryImages } from '../utils/image';
 import { apiService } from '../services/api';
 
@@ -87,13 +88,6 @@ export default function ProductDetailPage() {
       isMounted = false;
     };
   }, [slug]);
-
-  // Dynamic Document Title
-  useEffect(() => {
-    if (product?.title) {
-      document.title = `${product.title} | The Gift Studio`;
-    }
-  }, [product]);
 
   // Gallery images list (safe parser for arrays, JSON strings, single strings, fallback)
   const galleryImages = useMemo(() => {
@@ -186,8 +180,37 @@ export default function ProductDetailPage() {
     product?.category_slug ||
     (product?.category ? product.category.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') : '');
 
+  const productSchema = product
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'Product',
+        name: product.title,
+        image: currentImageUrl,
+        description: product.description || `Handcrafted luxury gift hamper ${product.title} from Modi Creations.`,
+        brand: {
+          '@type': 'Brand',
+          name: 'Modi Creations'
+        },
+        offers: {
+          '@type': 'Offer',
+          priceCurrency: 'INR',
+          price: priceNumeric,
+          availability: 'https://schema.org/InStock',
+          url: typeof window !== 'undefined' ? window.location.href : `https://modient93.com/product/${slug}`
+        }
+      }
+    : null;
+
   return (
     <div className="min-h-screen flex flex-col font-sans text-stone-900" style={{ backgroundColor: '#FAF7F2' }}>
+      <SEO
+        title={product ? `${product.title} | Modi Creations` : 'Luxury Product'}
+        description={product?.description || `Explore ${product?.title || 'luxury product'} at Modi Creations. Handcrafted celebrations and premium gifting across India.`}
+        image={currentImageUrl}
+        type="product"
+        schema={productSchema}
+      />
+
       <Header />
 
       <div className="border-b border-[#2D4737] bg-[#182C20]">
@@ -344,7 +367,7 @@ export default function ProductDetailPage() {
                     <div className="w-12 h-12 rounded-full bg-white border border-[#E8DFD3] flex items-center justify-center text-[#8B2635] font-serif font-bold text-lg mb-2 shadow-xs">
                       {product.title ? product.title.substring(0, 2).toUpperCase() : 'TG'}
                     </div>
-                    <span className="font-serif text-xs text-stone-600 font-medium">The Gift Studio</span>
+                    <span className="font-serif text-xs text-stone-600 font-medium">Modi Creations</span>
                   </div>
                 )}
 
@@ -454,7 +477,7 @@ export default function ProductDetailPage() {
 
                 <a
                   href={`https://wa.me/919855840007?text=${encodeURIComponent(
-                    `Hi, I am interested in inquiring about "${product.title}" (₹${priceNumeric.toLocaleString('en-IN')}) from The Gift Studio.`
+                    `Hi, I am interested in inquiring about "${product.title}" (₹${priceNumeric.toLocaleString('en-IN')}) from Modi Creations.`
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -648,7 +671,7 @@ export default function ProductDetailPage() {
 
                   <a
                     href={`https://wa.me/919855840007?text=${encodeURIComponent(
-                      `Hi, I am inquiring about "${product.title}" (₹${priceNumeric.toLocaleString('en-IN')}) from The Gift Studio.`
+                      `Hi, I am inquiring about "${product.title}" (₹${priceNumeric.toLocaleString('en-IN')}) from Modi Creations.`
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"

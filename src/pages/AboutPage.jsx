@@ -1,7 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import SEO from '../components/SEO';
 import {
   Sparkles,
   Gift,
@@ -9,9 +10,7 @@ import {
   Truck,
   Star,
   MapPin,
-  Quote,
-  SlidersHorizontal,
-  ChevronDown
+  Quote
 } from '../components/FaIcons';
 import { STORE_INFO } from '../data/giftStudioData';
 
@@ -95,14 +94,7 @@ const THEMES = {
 };
 
 export default function AboutPage() {
-  const [currentThemeKey, setCurrentThemeKey] = useState('lime');
-  const [isDemoBarOpen, setIsDemoBarOpen] = useState(true);
-
-  const t = THEMES[currentThemeKey] || THEMES.lime;
-
-  useEffect(() => {
-    document.title = `About Us (${t.label}) | The Gift Studio`;
-  }, [t]);
+  const t = THEMES.ivory;
 
   return (
     <div
@@ -113,6 +105,20 @@ export default function AboutPage() {
         color: t.pageText
       }}
     >
+      <SEO
+        title="Company's Profile | Bespoke Luxury Gifting Heritage – Modi Creations"
+        description="Learn about Modi Creations by New Modi Enterprises. Discover our handcrafted luxury gift hampers, corporate collections, and bespoke celebration sets based in Patiala, Punjab."
+        keywords="about modi creations, new modi enterprises, patiala luxury gifts, bespoke gift hampers punjab, corporate gifting india"
+        type="article"
+        schema={{
+          '@context': 'https://schema.org',
+          '@type': 'AboutPage',
+          name: 'About Modi Creations',
+          description: 'Learn about Modi Creations by New Modi Enterprises, crafting luxury bespoke hampers and celebratory gifts.',
+          url: 'https://modient93.com/about'
+        }}
+      />
+
       <Header />
 
       <main className="flex-1 py-10 md:py-16">
@@ -126,7 +132,7 @@ export default function AboutPage() {
                 Home
               </Link>
               <span>/</span>
-              <span style={{ color: t.accentColor }} className="font-bold">About Us</span>
+              <span style={{ color: t.accentColor }} className="font-bold">Company's Profile</span>
             </div>
 
             <div
@@ -154,7 +160,7 @@ export default function AboutPage() {
               className="text-sm sm:text-base leading-relaxed font-normal transition-colors duration-300"
               style={{ color: t.subTextColor }}
             >
-              Welcome to <strong>The Gift Studio</strong> by New Modi Enterprises. We specialize in handcrafted luxury gift hampers, corporate prestige collections, and bespoke celebration sets designed to celebrate life's most cherished milestones.
+              Welcome to <strong>Modi Creations</strong> by New Modi Enterprises. We specialize in handcrafted luxury gift hampers, corporate prestige collections, and bespoke celebration sets designed to celebrate life's most cherished milestones.
             </p>
           </div>
 
@@ -191,7 +197,7 @@ export default function AboutPage() {
                 </h2>
 
                 <p className="text-sm sm:text-base leading-relaxed" style={{ color: t.subTextColor }}>
-                  Located in the historic craft hub of <strong>Patiala, Punjab</strong>, <strong>New Modi Enterprises</strong> established <strong>The Gift Studio</strong> with a clear vision: to redefine modern Indian gifting. Whether it is a grand wedding celebration, Diwali corporate gifting, a milestone anniversary, or an intimate birthday, our creations turn every occasion into a sensory celebration.
+                  Located in the historic craft hub of <strong>Patiala, Punjab</strong>, <strong>New Modi Enterprises</strong> established <strong>Modi Creations</strong> with a clear vision: to redefine modern Indian gifting. Whether it is a grand wedding celebration, Diwali corporate gifting, a milestone anniversary, or an intimate birthday, our creations turn every occasion into a sensory celebration.
                 </p>
 
                 <p className="text-sm sm:text-base leading-relaxed" style={{ color: t.subTextColor }}>
@@ -249,7 +255,7 @@ export default function AboutPage() {
                 >
                   <img
                     src="/images/gift_logo.jpeg"
-                    alt="The Gift Studio Showcase"
+                    alt="Modi Creations Showcase"
                     className="w-full h-64 sm:h-72 object-cover object-center group-hover:scale-105 transition-transform duration-700"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent flex flex-col justify-end p-6">
@@ -257,7 +263,7 @@ export default function AboutPage() {
                       Pure Craftsmanship
                     </span>
                     <h3 className="text-white font-serif text-xl font-bold">
-                      The Gift Studio Experience
+                      Modi Creations Experience
                     </h3>
                   </div>
                 </div>
@@ -406,7 +412,7 @@ export default function AboutPage() {
                 Why Choose Us
               </span>
               <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold transition-colors" style={{ color: t.headingColor }}>
-                The Pillars of The Gift Studio
+                The Pillars of Modi Creations
               </h2>
               <p className="text-xs sm:text-sm transition-colors" style={{ color: t.subTextColor }}>
                 Four uncompromising values that guide every box we pack and every ribbon we tie.
@@ -792,11 +798,11 @@ export default function AboutPage() {
               <Quote className="w-5 h-5" />
             </div>
             <blockquote className="font-serif text-xl sm:text-2xl italic font-medium leading-relaxed m-0 max-w-2xl mx-auto">
-              “A gift from The Gift Studio is not just an item — it is a lasting sentiment of warmth, gratitude, and refined prestige.”
+              “A gift from Modi Creations is not just an item — it is a lasting sentiment of warmth, gratitude, and refined prestige.”
             </blockquote>
             <div className="mt-4">
               <span className="font-bold text-sm tracking-wide block transition-colors" style={{ color: t.quoteAccent }}>
-                The Gift Studio Team
+                Modi Creations Team
               </span>
               <span className="text-xs opacity-75">
                 New Modi Enterprises • Patiala
@@ -808,79 +814,6 @@ export default function AboutPage() {
       </main>
 
       <Footer />
-
-      {/* ------------------------------------------------------------- */}
-      {/* Interactive Client Demo Floating Theme Switcher Bar           */}
-      {/* Allows instant 1-click theme demonstration to client          */}
-      {/* ------------------------------------------------------------- */}
-      <div
-        id="client-theme-switcher"
-        className="fixed bottom-4 right-4 z-50 transition-all duration-300"
-      >
-        {isDemoBarOpen ? (
-          <div
-            className="rounded-2xl p-3 sm:p-4 shadow-2xl backdrop-blur-md flex flex-col gap-2.5 max-w-xs sm:max-w-md animate-in fade-in slide-in-from-bottom-2 duration-200"
-            style={{
-              background: 'rgba(15, 23, 18, 0.92)',
-              border: '1.5px solid rgba(244, 201, 93, 0.6)',
-              boxShadow: '0 12px 36px rgba(0,0,0,0.5), 0 0 20px rgba(244, 201, 93, 0.2)'
-            }}
-          >
-            <div className="flex items-center justify-between gap-3 pb-1 border-b border-white/10">
-              <div className="flex items-center gap-2">
-                <SlidersHorizontal className="w-3.5 h-3.5 text-[#F4C95D]" />
-                <span className="text-[11px] font-bold text-white uppercase tracking-wider">
-                  Client Live Demo: Theme
-                </span>
-              </div>
-              <button
-                type="button"
-                onClick={() => setIsDemoBarOpen(false)}
-                className="text-stone-400 hover:text-white text-xs px-1.5 py-0.5 rounded hover:bg-white/10 transition border-none bg-transparent cursor-pointer"
-                title="Minimize Theme Switcher"
-              >
-                Hide ✕
-              </button>
-            </div>
-
-            <p className="text-[10px] text-stone-300 m-0 leading-tight">
-              Click to instantly preview how color combinations look for the client:
-            </p>
-
-            <div className="flex flex-wrap gap-1.5 pt-0.5">
-              {Object.keys(THEMES).map((key) => {
-                const item = THEMES[key];
-                const isActive = currentThemeKey === key;
-                return (
-                  <button
-                    key={key}
-                    type="button"
-                    onClick={() => setCurrentThemeKey(key)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all duration-200 cursor-pointer border ${
-                      isActive
-                        ? 'bg-[#F4C95D] text-stone-900 border-[#FFE082] shadow-sm scale-105'
-                        : 'bg-white/10 text-stone-200 hover:text-white hover:bg-white/20 border-white/15'
-                    }`}
-                  >
-                    {item.badge}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        ) : (
-          <button
-            type="button"
-            onClick={() => setIsDemoBarOpen(true)}
-            className="flex items-center gap-2 px-3.5 py-2 rounded-full font-bold text-xs bg-[#15241B] text-[#F4C95D] border border-[#F4C95D]/60 shadow-xl hover:scale-105 transition cursor-pointer"
-            title="Open Client Theme Demo Tool"
-          >
-            <SlidersHorizontal className="w-3.5 h-3.5 text-[#F4C95D]" />
-            <span>🎨 Theme: {t.label.split(' ')[0]}</span>
-          </button>
-        )}
-      </div>
-
     </div>
   );
 }

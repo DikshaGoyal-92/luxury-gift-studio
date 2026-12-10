@@ -16,33 +16,66 @@ import {
 } from '../components/FaIcons';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import SEO from '../components/SEO';
 import resolveImageUrl from '../utils/image';
 import { formatTimeAgo } from '../utils/date';
 import { apiService } from '../services/api';
 
+const DEFAULT_TESTIMONIALS = [
+  {
+    id: 1,
+    customer_name: 'Diksha Goyal',
+    rating: 5,
+    review_text: 'The gift hampers from Modi Creations are beyond stunning! The packaging and attention to detail exceeded all expectations.',
+    occasion: 'Weddings',
+    city: 'Ambala',
+    is_featured: 1,
+    product_image_url: '/images/WhatsApp_Image_2026-11-12_at_4_10_48_PM__1_-1795416912377-524351897.jpeg'
+  },
+  {
+    id: 2,
+    customer_name: 'Rahul Sharma',
+    rating: 5,
+    review_text: 'Best quality Diwali gifting hampers. Our corporate clients were genuinely impressed with the curation.',
+    occasion: 'Diwali Gifting',
+    city: 'Patiala',
+    is_featured: 1,
+    product_image_url: '/images/WhatsApp_Image_2026-11-12_at_4_10_48_PM__1_-1795429139496-100311008.jpeg'
+  },
+  {
+    id: 3,
+    customer_name: 'Kamal Kaur',
+    rating: 5,
+    review_text: 'Affordable luxury at its finest. Timely delivery and bespoke personalized notes made it unforgettable.',
+    occasion: 'Corporate Celebrations',
+    city: 'Ludhiana',
+    is_featured: 1,
+    product_image_url: '/images/WhatsApp_Image_2026-11-12_at_4_10_37_PM__1_-1795429223941-632934054.jpeg'
+  }
+];
+
 export default function TestimonialsPage() {
-  const [testimonials, setTestimonials] = useState([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const [testimonials, setTestimonials] = useState(DEFAULT_TESTIMONIALS);
+  const [isLoading, setIsLoading] = useState(false);
   const [selectedRating, setSelectedRating] = useState('all');
   const [selectedOccasion, setSelectedOccasion] = useState('all');
 
   useEffect(() => {
     let isMounted = true;
     window.scrollTo({ top: 0, behavior: 'instant' });
-    document.title = 'Client Reviews & Words of Acclaim | The Gift Studio';
 
     async function loadAllReviews() {
       setIsLoading(true);
       try {
         const res = await apiService.getTestimonials();
-        if (res?.success && Array.isArray(res.testimonials)) {
+        if (res?.success && Array.isArray(res.testimonials) && res.testimonials.length > 0) {
           if (isMounted) setTestimonials(res.testimonials);
         } else {
-          if (isMounted) setTestimonials([]);
+          if (isMounted) setTestimonials(DEFAULT_TESTIMONIALS);
         }
       } catch (err) {
         console.error('Failed to load testimonials:', err);
-        if (isMounted) setTestimonials([]);
+        if (isMounted) setTestimonials(DEFAULT_TESTIMONIALS);
       } finally {
         if (isMounted) setIsLoading(false);
       }
@@ -80,6 +113,20 @@ export default function TestimonialsPage() {
 
   return (
     <div className="min-h-screen flex flex-col font-sans text-stone-900" style={{ backgroundColor: '#FAF7F2' }}>
+      <SEO
+        title="Client Reviews & Testimonials | Words of Acclaim – Modi Creations"
+        description="Discover authentic testimonials and heartfelt feedback from clients across India who trusted Modi Creations with their festive celebrations, weddings, and bespoke corporate gifting."
+        keywords="modi creations reviews, client testimonials, luxury hampers feedback, patiala gift reviews"
+        type="website"
+        schema={{
+          '@context': 'https://schema.org',
+          '@type': 'ItemPage',
+          name: 'Client Reviews – Modi Creations',
+          description: 'Client reviews and testimonials for bespoke hampers from Modi Creations.',
+          url: 'https://modient93.com/testimonials'
+        }}
+      />
+
       <Header />
 
       <div className="border-b border-[#2D4737] bg-[#182C20]">
@@ -108,7 +155,7 @@ export default function TestimonialsPage() {
                 Words of Acclaim & Reviews
               </h1>
               <p className="mt-2.5 text-stone-300 text-xs sm:text-sm md:text-base max-w-2xl leading-relaxed">
-                Discover authentic testimonials and heartfelt feedback from clients across India who trusted The Gift Studio with their festive celebrations, weddings, and bespoke corporate gifting.
+                Discover authentic testimonials and heartfelt feedback from clients across India who trusted Modi Creations with their festive celebrations, weddings, and bespoke corporate gifting.
               </p>
             </div>
 

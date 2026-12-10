@@ -175,7 +175,7 @@ export default function HomeCarousels({
                   {occasion.name ? occasion.name.substring(0, 2).toUpperCase() : 'OC'}
                 </div>
                 <span className="font-serif italic text-xs text-stone-300 mt-2.5 tracking-wider">
-                  The Gift Studio
+                  Modi Creations
                 </span>
               </div>
 
@@ -271,7 +271,7 @@ export default function HomeCarousels({
                   {category.name ? category.name.substring(0, 2).toUpperCase() : 'TG'}
                 </div>
                 <span className="font-serif italic text-xs text-stone-300 mt-2.5 tracking-wider">
-                  The Gift Studio
+                  Modi Creations
                 </span>
               </div>
 

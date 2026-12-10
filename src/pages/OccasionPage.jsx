@@ -10,6 +10,7 @@ import {
 } from '../components/FaIcons';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import SEO from '../components/SEO';
 import resolveImageUrl, { parseGalleryImages } from '../utils/image';
 import { apiService } from '../services/api';
 
@@ -126,7 +127,7 @@ function ProductCard({ product }) {
             <div className="w-10 h-10 rounded-full bg-white border border-[#E8DFD3] flex items-center justify-center text-[#8B2635] font-serif font-bold text-sm mb-1.5 shadow-2xs">
               {product?.title ? product.title.substring(0, 2).toUpperCase() : 'TG'}
             </div>
-            <span className="font-serif text-[11px] text-stone-600 font-medium">The Gift Studio</span>
+            <span className="font-serif text-[11px] text-stone-600 font-medium">Modi Creations</span>
           </div>
         )}
       </div>
@@ -213,15 +214,6 @@ export default function OccasionPage() {
     };
   }, [slug, isAllOccasions]);
 
-  // Set document title
-  useEffect(() => {
-    if (isAllOccasions) {
-      document.title = 'All Occasions & Festivals | The Gift Studio';
-    } else if (occasion?.name) {
-      document.title = `${occasion.name} Gifts & Hampers | The Gift Studio`;
-    }
-  }, [isAllOccasions, occasion]);
-
   // Dynamic price brackets
   const priceBrackets = useMemo(() => {
     return generatePriceBrackets(products);
@@ -255,8 +247,29 @@ export default function OccasionPage() {
 
   const coverUrl = occasion?.image_url ? resolveImageUrl(occasion.image_url) : null;
 
+  const pageTitle = isAllOccasions
+    ? 'All Occasions & Festivals | Modi Creations'
+    : `${occasion?.name || 'Festive'} Gifts & Hampers | Modi Creations`;
+  const pageDescription = isAllOccasions
+    ? 'Celebrate every festival and special occasion with handcrafted luxury hampers from Modi Creations. Weddings, Diwali, Anniversaries, Birthdays, and Corporate milestones.'
+    : `Explore luxury curated gifts for ${occasion?.name || 'special occasions'} at Modi Creations. Express delivery across India.`;
+
   return (
     <div style={{ minHeight: '100vh', width: '100%', display: 'flex', flexDirection: 'column', background: '#FAF7F2' }}>
+      <SEO
+        title={pageTitle}
+        description={pageDescription}
+        image={coverUrl}
+        type="website"
+        schema={{
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          name: pageTitle,
+          description: pageDescription,
+          url: typeof window !== 'undefined' ? window.location.href : `https://modient93.com/occasion/${slug || ''}`
+        }}
+      />
+
       <Header />
 
       <main className="flex-1 w-full">
@@ -366,7 +379,7 @@ export default function OccasionPage() {
                               >
                                 {occ.name ? occ.name.substring(0, 2).toUpperCase() : 'TG'}
                               </div>
-                              <span className="font-serif text-xs text-stone-300 italic">The Gift Studio</span>
+                              <span className="font-serif text-xs text-stone-300 italic">Modi Creations</span>
                             </div>
                           )}
 

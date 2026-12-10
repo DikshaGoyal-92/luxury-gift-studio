@@ -509,7 +509,7 @@ router.post('/', authenticateToken, async (req, res) => {
             description?.trim() || '',
             rating ? Number(rating) : 4.8,
             reviews ? parseInt(reviews, 10) : 8,
-            brand?.trim() || 'THE GIFT STUDIO',
+            brand?.trim() || 'MODI CREATIONS',
             discountBadge?.trim() || ''
           ]
         );
@@ -554,7 +554,7 @@ router.post('/', authenticateToken, async (req, res) => {
       description: description?.trim() || '',
       rating: rating ? Number(rating) : 4.8,
       reviews: reviews ? parseInt(reviews, 10) : 8,
-      brand: brand?.trim() || 'THE GIFT STUDIO',
+      brand: brand?.trim() || 'MODI CREATIONS',
       discountBadge: discountBadge?.trim() || ''
     };
 

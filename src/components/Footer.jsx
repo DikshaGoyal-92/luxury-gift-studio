@@ -63,7 +63,7 @@ export default function Footer() {
 
             <div className="flex items-center gap-2 pt-1">
               <h3 className="text-white text-base font-semibold tracking-wide m-0">
-                About us
+                Company's Profile
               </h3>
               <Link to="/about" className="text-xs text-[#D4AF37] hover:underline font-medium no-underline">
                 (Read More →)
@@ -95,7 +95,7 @@ export default function Footer() {
                   to="/about"
                   className="text-[#b0b0b0] hover:text-white transition-colors duration-200 no-underline"
                 >
-                  About Us
+                  Company's Profile
                 </Link>
               </li>
               <li className="flex items-center gap-2">

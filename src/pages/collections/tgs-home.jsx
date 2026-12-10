@@ -478,7 +478,7 @@ export default function HomeDecorPage({
                   <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
                     <div>
                       <p className="text-[10px] font-semibold tracking-widest text-gray-400 uppercase mb-1">
-                        {product.brand || 'THE GIFT STUDIO'}
+                        {product.brand || 'MODI CREATIONS'}
                       </p>
 
                       <h2
@@ -553,7 +553,7 @@ export default function HomeDecorPage({
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-12">
             <span className="text-xs font-bold uppercase tracking-widest text-amber-700 block mb-2">
-              The Gift Studio Journal
+              Modi Creations Journal
             </span>
             <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold text-gray-950 mb-4 leading-tight">
               {HOME_DECOR_SEO_CONTENT.mainHeading}

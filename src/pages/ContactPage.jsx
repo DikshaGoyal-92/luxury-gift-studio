@@ -2,12 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { Mail, Phone, MapPin, Send, CheckCircle2, AlertCircle, Clock } from '../components/FaIcons';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import SEO from '../components/SEO';
 import { API_URLS } from '../config/api';
 import { STORE_INFO } from '../data/giftStudioData';
 
 export default function ContactPage() {
   useEffect(() => {
-    document.title = 'Contact Us | The Gift Studio';
     window.scrollTo({ top: 0, behavior: 'instant' });
   }, []);
 
@@ -123,6 +123,34 @@ export default function ContactPage() {
 
   return (
     <div className="min-h-screen w-full flex flex-col bg-[#15241B]">
+      <SEO
+        title="Contact Us | Modi Creations – Bespoke Luxury Gifting Concierge"
+        description="Get in touch with Modi Creations for custom gift hamper inquiries, bulk corporate orders, and wedding favors. Call or WhatsApp +91 9855840007."
+        keywords="contact modi creations, luxury gift enquiry, corporate hampers contact, patiala gifting phone, wedding gifts support"
+        type="website"
+        schema={{
+          '@context': 'https://schema.org',
+          '@type': 'ContactPage',
+          name: 'Contact Modi Creations',
+          description: 'Contact Modi Creations for bespoke luxury hampers and celebrations.',
+          url: 'https://modient93.com/contact',
+          mainEntity: {
+            '@type': 'LocalBusiness',
+            name: 'Modi Creations',
+            telephone: '+91-9855840007',
+            email: 'modient93@gmail.com',
+            address: {
+              '@type': 'PostalAddress',
+              streetAddress: 'Focal Point Industrial Area, Block E46, New Modi Enterprises',
+              addressLocality: 'Patiala',
+              addressRegion: 'Punjab',
+              postalCode: '147001',
+              addressCountry: 'IN'
+            }
+          }
+        }}
+      />
+
       <Header />
 
       <main className="flex-1 py-12 md:py-16 bg-[#15241B]">

@@ -426,7 +426,7 @@ export default function OccasionsAdminPage({ onShowToast }) {
                     ) : (
                       <div className="w-full h-full flex flex-col items-center justify-center text-stone-400 select-none">
                         <CalendarHeart className="w-8 h-8 text-amber-500/80 mb-1" />
-                        <span className="text-[11px] font-medium tracking-wider uppercase">The Gift Studio</span>
+                        <span className="text-[11px] font-medium tracking-wider uppercase">Modi Creations</span>
                       </div>
                     )}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />

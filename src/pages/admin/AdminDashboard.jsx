@@ -104,7 +104,7 @@ export default function AdminDashboard() {
           >
             <div className="flex flex-col">
               <span className="font-serif text-lg font-bold tracking-wider text-white">
-                THE GIFT STUDIO
+                MODI CREATIONS
               </span>
               <span className="text-[10px] tracking-widest uppercase font-semibold text-[#D4AF37]">
                 Admin Panel

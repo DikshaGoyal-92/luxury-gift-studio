@@ -7,6 +7,7 @@ import GiftingBannerSection from '../components/GiftingBannerSection';
 import Testimonials from '../components/Testimonials';
 import InfiniteHighlightsMarquee from '../components/InfiniteHighlightsMarquee';
 import Footer from '../components/Footer';
+import SEO from '../components/SEO';
 import { getCachedData, setCachedData, CACHE_KEYS } from '../utils/cache';
 
 export default function HomePage() {
@@ -57,6 +58,13 @@ export default function HomePage() {
 
   return (
     <div style={{ minHeight: '100vh', width: '100%', display: 'flex', flexDirection: 'column', background: '#15241B' }}>
+      <SEO
+        title="Modi Creations"
+        description="Buy bespoke luxury gift hampers and curated celebration boxes online from Modi Creations. Handcrafted for weddings, Diwali, anniversaries, corporate milestones, and bespoke gifting across India."
+        keywords="luxury gift hampers, bespoke hampers, premium gifts, diwali gifting, corporate gifts, wedding favors, modi creations, patiala hampers, luxury gifts india"
+        type="website"
+      />
+
       <Header
         searchQuery={searchQuery}
         setSearchQuery={setSearchQuery}

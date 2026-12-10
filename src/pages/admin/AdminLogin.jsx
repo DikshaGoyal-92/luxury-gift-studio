@@ -69,7 +69,7 @@ export default function AdminLogin() {
         <div className="border border-[#2D4737] rounded-2xl p-7 sm:p-9 shadow-2xl backdrop-blur-md" style={{ backgroundColor: '#182C20' }}>
           <div className="text-center mb-7">
             <h1 className="font-serif text-2xl sm:text-3xl font-bold tracking-widest text-white m-0">
-              THE GIFT STUDIO
+              MODI CREATIONS
             </h1>
             <div className="mt-2.5">
               <span className="inline-block text-[10px] tracking-[0.25em] font-semibold text-[#D4AF37] uppercase bg-[#223B2D] border border-[#2D4737] px-3 py-1 rounded-full shadow-2xs">
@@ -169,7 +169,7 @@ export default function AdminLogin() {
       </div>
 
       <div className="text-center text-[11px] text-stone-500 py-2">
-        <span>© {CURRENT_YEAR} The Gift Studio. Secure Management Portal.</span>
+        <span>© {CURRENT_YEAR} Modi Creations. Secure Management Portal.</span>
       </div>
     </div>
   );

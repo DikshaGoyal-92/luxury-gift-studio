@@ -1,7 +1,7 @@
-// Authentic The Gift Studio Data Model
+// Authentic Modi Creations Data Model
 
 export const STORE_INFO = {
-  name: "The Gift Studio",
+  name: "Modi Creations",
   tagline: "Buy Premium Gifts & Luxury Hampers Online",
   whatsapp: "+91 9855840007",
   phone: "9855840007",
@@ -35,7 +35,7 @@ export const CELEBRITIES = [
     name: "Anamika Khanna",
     role: "Haute Couture Designer",
     image: "https://thegiftstudio.com/cdn/shop/files/The_Select_by_Anamika_Khanna.png?v=1768808499&width=800",
-    quote: "The Gift Studio helps you express the extra love and effort for your loved ones with bespoke craftsmanship.",
+    quote: "Modi Creations helps you express the extra love and effort for your loved ones with bespoke craftsmanship.",
     highlightHamper: "The Select by Anamika Khanna",
     price: "₹16,999"
   },
@@ -57,13 +57,13 @@ export const TESTIMONIALS = [
     stars: 5
   },
   {
-    quote: "The Gift Studio is World Class! Exquisite curation of gourmet and luxury decor.",
+    quote: "Modi Creations is World Class! Exquisite curation of gourmet and luxury decor.",
     author: "Suhel Seth",
     location: "Mumbai, India",
     stars: 5
   },
   {
-    quote: "The Gift Studio helps you express the extra love and effort for your loved ones.",
+    quote: "Modi Creations helps you express the extra love and effort for your loved ones.",
     author: "Anamika Khanna",
     location: "Mumbai, India",
     stars: 5
@@ -3037,7 +3037,7 @@ export const HOME_DECOR_SORT_OPTIONS = [
 export const HOME_DECOR_SEO_CONTENT = {
   mainHeading: 'Transform Homes with Thoughtful Home Décor Gifts',
   introParagraphs: [
-    'A home is a sanctuary where memories are woven and celebratory moments unfold. At The Gift Studio, our Home Décor collection is thoughtfully curated to infuse luxury, warmth, and artistic panache into every living space.',
+    'A home is a sanctuary where memories are woven and celebratory moments unfold. At Modi Creations, our Home Décor collection is thoughtfully curated to infuse luxury, warmth, and artistic panache into every living space.',
     'From hand-carved marble cheeseboards with genuine blue lapis inlays to glowing pure brass lotus diyas and mother-of-pearl photo frames, each piece blends heritage Indian craftsmanship with sleek contemporary aesthetics.'
   ],
   whyChooseHeading: 'Why Choose Our Home Décor Presents?',

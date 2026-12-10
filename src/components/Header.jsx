@@ -190,10 +190,10 @@ const Header = ({
       <div style={{ borderBottom: '1px solid rgba(212, 175, 55, 0.15)' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-4">
           
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="lg:hidden p-1.5 text-stone-200 hover:text-white hover:bg-[#223B2D] rounded-md cursor-pointer border-none bg-transparent"
+              className="lg:hidden p-1.5 text-stone-200 hover:text-white hover:bg-[#223B2D] rounded-md cursor-pointer border-none bg-transparent shrink-0"
               aria-label="Toggle Menu"
             >
               {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -206,22 +206,20 @@ const Header = ({
                 if (setSearchQuery) setSearchQuery('');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="flex items-center text-left bg-transparent border-none cursor-pointer p-0 no-underline text-inherit group"
+              className="flex items-center text-left bg-transparent border-none cursor-pointer p-0 no-underline text-inherit group shrink-0"
             >
-              <div className="p-1 sm:p-1.5 bg-white rounded-xl shadow-md border-2 border-[#D4AF37]/80 group-hover:border-[#D4AF37] group-hover:shadow-[0_0_16px_rgba(212,175,55,0.4)] transition-all duration-300 flex items-center justify-center">
-                <img
-                  src="/images/modi_logo_transparent.png"
-                  alt="The Gift Studio Logo"
-                  className="h-10 sm:h-12 md:h-13 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-                  onError={(e) => {
-                    e.currentTarget.src = '/images/gift_logo.jpeg';
-                  }}
-                />
-              </div>
+              <img
+                src="/images/modi_logo_transparent.png"
+                alt="Modi Creations Logo"
+                className="h-9 sm:h-11 md:h-13 w-auto object-contain shrink-0 drop-shadow-md rounded-xl transition-transform duration-300 group-hover:scale-105"
+                onError={(e) => {
+                  e.currentTarget.src = '/images/gift_logo.jpeg';
+                }}
+              />
             </Link>
           </div>
 
-          <div ref={searchWrapRef} className="flex-1 max-w-md hidden md:block relative">
+          <div ref={searchWrapRef} className="flex-1 max-w-lg lg:max-w-xl hidden md:block relative mx-4 lg:mx-8">
             <form onSubmit={handleSearchSubmit} className="relative flex items-center bg-[#223B2D] hover:bg-[#284635] focus-within:bg-[#284635] border border-[#2D4737] focus-within:border-[#D4AF37] shadow-sm rounded-full px-4 py-2 transition shadow-2xs">
               <button
                 type="submit"
@@ -232,7 +230,7 @@ const Header = ({
               </button>
               <input
                 type="text"
-                className="w-full bg-transparent text-white text-xs sm:text-sm placeholder-[#8EA696] focus:outline-none"
+                className="w-full bg-transparent text-white text-xs sm:text-sm placeholder-[#9CB3A3] focus:outline-none tracking-wide"
                 value={internalSearch}
                 onChange={(e) => {
                   const val = e.target.value;
@@ -244,7 +242,6 @@ const Header = ({
                   if (suggestions.length > 0) setShowDropdown(true);
                 }}
                 placeholder="Search Gifts, Hampers, Occasions..."
-                className="w-full bg-transparent text-sm text-stone-900 placeholder-stone-500 focus:outline-none"
               />
               {internalSearch && (
                 <button
@@ -341,10 +338,10 @@ const Header = ({
             )}
           </div>
 
-          <div className="flex items-center gap-2.5 sm:gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <Link
               to="/contact"
-              className={`inline-flex items-center justify-center text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition-all duration-200 no-underline cursor-pointer border ${
+              className={`inline-flex items-center justify-center text-xs sm:text-sm font-semibold px-3 sm:px-4 py-1.5 sm:py-2 rounded-full transition-all duration-200 no-underline cursor-pointer border shrink-0 ${
                 isContactActive
                   ? 'bg-[#D4AF37] text-stone-900 border-[#D4AF37] shadow-xs'
                   : 'bg-[#223B2D] hover:bg-[#D4AF37] text-[#E4EFE7] hover:text-stone-900 border-[#2D4737] hover:border-[#D4AF37] shadow-2xs'
@@ -357,7 +354,7 @@ const Header = ({
               href={storeSettings.facebook_url || 'https://www.facebook.com/share/1JdovZsxve/?mibextid=wwXIfr'}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-9 h-9 rounded-full bg-[#223B2D] hover:bg-[#D4AF37] border border-[#2D4737] hover:border-[#D4AF37] text-[#E4EFE7] hover:text-stone-900 flex items-center justify-center transition-all duration-200 no-underline shadow-2xs hover:scale-105 cursor-pointer"
+              className="hidden sm:flex w-9 h-9 rounded-full bg-[#223B2D] hover:bg-[#D4AF37] border border-[#2D4737] hover:border-[#D4AF37] text-[#E4EFE7] hover:text-stone-900 items-center justify-center transition-all duration-200 no-underline shadow-2xs hover:scale-105 cursor-pointer shrink-0"
               aria-label="Facebook"
             >
               <i className="fa-brands fa-facebook-f text-base"></i>
@@ -367,7 +364,7 @@ const Header = ({
               href={storeSettings.instagram_url || 'https://www.instagram.com/new_modi_enterprises?avpt=MTUzYXFrbTQxZmhscA%3D%3D&utm_source=qr'}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-9 h-9 rounded-full bg-[#223B2D] hover:bg-[#D4AF37] border border-[#2D4737] hover:border-[#D4AF37] text-[#E4EFE7] hover:text-stone-900 flex items-center justify-center transition-all duration-200 no-underline shadow-2xs hover:scale-105 cursor-pointer"
+              className="hidden sm:flex w-9 h-9 rounded-full bg-[#223B2D] hover:bg-[#D4AF37] border border-[#2D4737] hover:border-[#D4AF37] text-[#E4EFE7] hover:text-stone-900 items-center justify-center transition-all duration-200 no-underline shadow-2xs hover:scale-105 cursor-pointer shrink-0"
               aria-label="Instagram"
             >
               <i className="fa-brands fa-instagram text-lg"></i>
@@ -377,10 +374,10 @@ const Header = ({
               href={storeSettings.whatsapp_url || 'https://wa.me/919855840007'}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-9 h-9 rounded-full bg-[#223B2D] hover:bg-[#D4AF37] border border-[#2D4737] hover:border-[#D4AF37] text-[#E4EFE7] hover:text-stone-900 flex items-center justify-center transition-all duration-200 no-underline shadow-2xs hover:scale-105 cursor-pointer"
+              className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#223B2D] hover:bg-[#D4AF37] border border-[#2D4737] hover:border-[#D4AF37] text-[#E4EFE7] hover:text-stone-900 flex items-center justify-center transition-all duration-200 no-underline shadow-2xs hover:scale-105 cursor-pointer shrink-0"
               aria-label="WhatsApp"
             >
-              <i className="fa-brands fa-whatsapp text-lg"></i>
+              <i className="fa-brands fa-whatsapp text-base sm:text-lg"></i>
             </a>
           </div>
         </div>
@@ -485,31 +482,33 @@ const Header = ({
                     </Link>
 
                     {hasSubcats && isOpen && (
-                      <div className="absolute top-full left-0 mt-1 min-w-48 bg-[#182C20] border border-[#2D4737] shadow-xl rounded-xl py-2 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
-                        <Link
-                          to={`/category/${cat.slug || cat.id}`}
-                          onClick={() => {
-                            setActiveDropdown(null);
-                            setIsMobileMenuOpen(false);
-                          }}
-                          className="block w-full text-left px-4 py-2 text-xs font-bold text-[#D4AF37] hover:bg-[#223B2D] hover:text-white transition no-underline border-b border-[#2D4737] capitalize"
-                        >
-                          All in {cat.name}
-                        </Link>
-
-                        {subcats.map((subcat) => (
+                      <div className="absolute top-full left-0 pt-1.5 min-w-52 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
+                        <div className="bg-[#182C20] border border-[#2D4737] shadow-2xl rounded-xl py-2 overflow-hidden">
                           <Link
-                            key={subcat.id}
-                            to={`/category/${subcat.slug || subcat.id}`}
+                            to={`/category/${cat.slug || cat.id}`}
                             onClick={() => {
                               setActiveDropdown(null);
                               setIsMobileMenuOpen(false);
                             }}
-                            className="block w-full text-left px-4 py-2 text-xs text-[#E4EFE7] hover:bg-[#223B2D] hover:text-[#D4AF37] transition no-underline capitalize"
+                            className="block w-full text-left px-4 py-2.5 text-xs font-bold text-[#D4AF37] hover:bg-[#223B2D] hover:text-white transition no-underline border-b border-[#2D4737] capitalize"
                           >
-                            {subcat.name}
+                            All in {cat.name}
                           </Link>
-                        ))}
+
+                          {subcats.map((subcat) => (
+                            <Link
+                              key={subcat.id}
+                              to={`/category/${subcat.slug || subcat.id}`}
+                              onClick={() => {
+                                setActiveDropdown(null);
+                                setIsMobileMenuOpen(false);
+                              }}
+                              className="block w-full text-left px-4 py-2 text-xs text-[#E4EFE7] hover:bg-[#223B2D] hover:text-[#D4AF37] transition no-underline capitalize"
+                            >
+                              {subcat.name}
+                            </Link>
+                          ))}
+                        </div>
                       </div>
                     )}
                   </li>
@@ -597,30 +596,32 @@ const Header = ({
                       </Link>
 
                       {hasSubcats && isOpen && (
-                        <div className="absolute top-full left-0 mt-1 min-w-48 bg-white border border-[#BACBBD] shadow-xl rounded-xl py-2 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
-                          <Link
-                            to={`/category/${cat.slug || cat.id}`}
-                            onClick={() => {
-                              setActiveDropdown(null);
-                              setIsMobileMenuOpen(false);
-                            }}
-                            className="block w-full text-left px-4 py-2 text-xs font-bold text-stone-900 hover:bg-[#C4D9C8] hover:text-[#145E33] transition no-underline border-b border-[#BACBBD]/60 capitalize"
-                          >
-                            All in {cat.name}
-                          </Link>
-                          {subcats.map((subcat) => (
+                        <div className="absolute top-full left-0 pt-1.5 min-w-52 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
+                          <div className="bg-[#182C20] border border-[#2D4737] shadow-2xl rounded-xl py-2 overflow-hidden">
                             <Link
-                              key={subcat.id}
-                              to={`/category/${subcat.slug || subcat.id}`}
+                              to={`/category/${cat.slug || cat.id}`}
                               onClick={() => {
                                 setActiveDropdown(null);
                                 setIsMobileMenuOpen(false);
                               }}
-                              className="block w-full text-left px-4 py-2 text-xs text-stone-700 hover:bg-[#C4D9C8] hover:text-[#145E33] transition no-underline capitalize"
+                              className="block w-full text-left px-4 py-2.5 text-xs font-bold text-[#D4AF37] hover:bg-[#223B2D] hover:text-white transition no-underline border-b border-[#2D4737] capitalize"
                             >
-                              {subcat.name}
+                              All in {cat.name}
                             </Link>
-                          ))}
+                            {subcats.map((subcat) => (
+                              <Link
+                                key={subcat.id}
+                                to={`/category/${subcat.slug || subcat.id}`}
+                                onClick={() => {
+                                  setActiveDropdown(null);
+                                  setIsMobileMenuOpen(false);
+                                }}
+                                className="block w-full text-left px-4 py-2 text-xs text-[#E4EFE7] hover:bg-[#223B2D] hover:text-[#D4AF37] transition no-underline capitalize"
+                              >
+                                {subcat.name}
+                              </Link>
+                            ))}
+                          </div>
                         </div>
                       )}
                     </div>
@@ -687,7 +688,7 @@ const Header = ({
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="block w-full text-left py-2 hover:text-[#D4AF37] font-semibold no-underline text-[#E4EFE7]"
               >
-                About Us
+                Company's Profile
               </Link>
               <Link
                 to="/contact"

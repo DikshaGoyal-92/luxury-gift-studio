@@ -18,6 +18,7 @@ import {
 } from '../components/FaIcons';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import SEO from '../components/SEO';
 import resolveImageUrl, { parseGalleryImages } from '../utils/image';
 import { apiService } from '../services/api';
 import { getCachedData, setCachedData, CACHE_KEYS } from '../utils/cache';
@@ -148,7 +149,7 @@ function ProductCard({ product }) {
             <div className="w-10 h-10 rounded-full bg-white border border-[#E8DFD3] flex items-center justify-center text-[#8B2635] font-serif font-bold text-sm mb-1.5 shadow-2xs">
               {product?.title ? product.title.substring(0, 2).toUpperCase() : 'TG'}
             </div>
-            <span className="font-serif text-[11px] text-stone-600 font-medium">The Gift Studio</span>
+            <span className="font-serif text-[11px] text-stone-600 font-medium">Modi Creations</span>
           </div>
         )}
       </div>
@@ -305,37 +306,6 @@ export default function CategoryCollectionPage() {
       isMounted = false;
     };
   }, [slug, isAllCategories]);
-
-  // Dynamic SEO Title and Meta Description
-  useEffect(() => {
-    if (isAllCategories) {
-      document.title = 'All Categories & Luxury Gifts | The Gift Studio';
-
-      let metaDescription = document.querySelector('meta[name="description"]');
-      if (!metaDescription) {
-        metaDescription = document.createElement('meta');
-        metaDescription.name = 'description';
-        document.head.appendChild(metaDescription);
-      }
-      metaDescription.setAttribute(
-        'content',
-        'Explore our complete collection of bespoke hampers and luxury gifts across all categories at The Gift Studio. Handcrafted celebrations with express delivery.'
-      );
-    } else if (category?.name) {
-      document.title = `${category.name} Gifts & Hampers | The Gift Studio`;
-
-      let metaDescription = document.querySelector('meta[name="description"]');
-      if (!metaDescription) {
-        metaDescription = document.createElement('meta');
-        metaDescription.name = 'description';
-        document.head.appendChild(metaDescription);
-      }
-      metaDescription.setAttribute(
-        'content',
-        `Explore our luxury curated ${category.name} collection at The Gift Studio. Handcrafted bespoke hampers, artisanal treats, and memorable gift sets with express delivery.`
-      );
-    }
-  }, [category, isAllCategories]);
 
   // Top-level categories for filter sidebar
   const filterableCategories = useMemo(() => {
@@ -515,8 +485,28 @@ export default function CategoryCollectionPage() {
     }
   };
 
+  const pageTitle = isAllCategories
+    ? 'All Categories & Luxury Gifts | Modi Creations'
+    : `${category?.name || 'Category'} Gifts & Hampers | Modi Creations`;
+  const pageDescription = isAllCategories
+    ? 'Explore our complete collection of bespoke hampers and luxury gifts across all categories at Modi Creations. Handcrafted celebrations with express delivery.'
+    : `Explore our luxury curated ${category?.name || ''} collection at Modi Creations. Handcrafted bespoke hampers, artisanal treats, and memorable gift sets with express delivery.`;
+
   return (
     <div className="min-h-screen flex flex-col font-sans text-stone-900" style={{ backgroundColor: '#FAF7F2' }}>
+      <SEO
+        title={pageTitle}
+        description={pageDescription}
+        type="website"
+        schema={{
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          name: pageTitle,
+          description: pageDescription,
+          url: typeof window !== 'undefined' ? window.location.href : `https://modient93.com/category/${slug || ''}`
+        }}
+      />
+
       <Header
         searchQuery={searchQuery}
         setSearchQuery={setSearchQuery}
@@ -688,7 +678,7 @@ export default function CategoryCollectionPage() {
                           >
                             {cat.name ? cat.name.substring(0, 2).toUpperCase() : 'TG'}
                           </div>
-                          <span className="font-serif text-xs text-stone-600 italic">The Gift Studio</span>
+                          <span className="font-serif text-xs text-stone-600 italic">Modi Creations</span>
                         </div>
                       )}
 

@@ -463,12 +463,12 @@ export default function FestiveBannerAndLeads({ onShowToast }) {
                 <div
                   className="absolute inset-0 pointer-events-none transition-opacity duration-300"
                   style={{
-                    background: `linear-gradient(90deg, rgba(10, 10, 14, ${Math.min(0.85, (parseFloat(bannerConfig.overlay_opacity) || 0.65) * 1.15)}) 0%, rgba(10, 10, 14, ${(parseFloat(bannerConfig.overlay_opacity) || 0.65) * 0.55}) 50%, rgba(10, 10, 14, ${(parseFloat(bannerConfig.overlay_opacity) || 0.65) * 0.25}) 100%)`
+                    background: `linear-gradient(to right, rgba(15, 27, 20, ${Math.min(0.92, (parseFloat(bannerConfig.overlay_opacity) || 0.65) * 1.15)}) 0%, rgba(15, 27, 20, ${(parseFloat(bannerConfig.overlay_opacity) || 0.65) * 0.72}) 42%, rgba(15, 27, 20, ${(parseFloat(bannerConfig.overlay_opacity) || 0.65) * 0.45}) 75%, rgba(15, 27, 20, ${Math.min(0.85, (parseFloat(bannerConfig.overlay_opacity) || 0.65) * 0.95)}) 100%)`
                   }}
                 />
 
                 <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-                  <div className="md:col-span-5 space-y-2.5">
+                  <div className="md:col-span-6 space-y-2.5">
                     <span className="inline-block text-[9px] font-bold tracking-[0.14em] text-[#FFE082] uppercase px-2.5 py-1 rounded-full bg-[#F4C95D]/10 border border-[#F4C95D]/40">
                       {bannerConfig.eyebrow || 'BESPOKE GIFTING & BULK ORDERS'}
                     </span>
@@ -488,9 +488,9 @@ export default function FestiveBannerAndLeads({ onShowToast }) {
                   </div>
 
                   <div
-                    className="md:col-span-7 p-4 rounded-xl border border-white/15 space-y-2.5"
+                    className="md:col-span-6 p-4 rounded-xl border border-[#D4AF37]/35 space-y-2.5"
                     style={{
-                      background: 'rgba(15, 15, 20, 0.78)',
+                      background: 'rgba(18, 32, 24, 0.82)',
                       backdropFilter: 'blur(16px)',
                       boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 10px 25px rgba(0,0,0,0.3)'
                     }}
@@ -640,7 +640,7 @@ export default function FestiveBannerAndLeads({ onShowToast }) {
                   filteredInquiries.map((inq) => {
                     const cleanPhone = (inq.phone || '').replace(/\D/g, '');
                     const waLink = `https://wa.me/91${cleanPhone}?text=${encodeURIComponent(
-                      `Hello ${inq.name}, thank you for your custom hamper inquiry with The Gift Studio. We would be thrilled to assist you!`
+                      `Hello ${inq.name}, thank you for your custom hamper inquiry with Modi Creations. We would be thrilled to assist you!`
                     )}`;
 
                     return (

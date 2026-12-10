@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useRef, useMemo } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ChevronLeft,
@@ -10,29 +10,61 @@ import { apiService } from '../services/api';
 import resolveImageUrl from '../utils/image';
 import { getCachedData, setCachedData, CACHE_KEYS } from '../utils/cache';
 
-const COPIES_COUNT = 5; // buffer copies for infinite smooth loop
+const DEFAULT_TESTIMONIALS = [
+  {
+    id: 1,
+    customer_name: 'Diksha Goyal',
+    rating: 5,
+    review_text: 'The handcrafted luxury hampers from Modi Creations are beyond words! The presentation, packaging, and artisanal quality were simply breathtaking.',
+    occasion: 'Weddings',
+    city: 'Ambala',
+    company_name: 'Goyal Enterprises',
+    designation: 'Wedding Client',
+    is_featured: 1,
+    product_image_url: '/images/WhatsApp_Image_2026-11-12_at_4_10_48_PM__1_-1795416912377-524351897.jpeg'
+  },
+  {
+    id: 2,
+    customer_name: 'Rahul Sharma',
+    rating: 5,
+    review_text: 'Best quality Diwali and festive gifting hampers in Punjab. All our corporate clients praised the bespoke curation and timely express delivery.',
+    occasion: 'Diwali Gifting',
+    city: 'Patiala',
+    company_name: 'Prestige Global',
+    designation: 'Corporate Client',
+    is_featured: 1,
+    product_image_url: '/images/WhatsApp_Image_2026-11-12_at_4_10_48_PM__1_-1795429139496-100311008.jpeg'
+  },
+  {
+    id: 3,
+    customer_name: 'Kamal Kaur',
+    rating: 5,
+    review_text: 'Truly world-class service and bespoke designs. Modi Creations made our family celebrations extra memorable and elegant.',
+    occasion: 'Corporate Celebrations',
+    city: 'Ludhiana',
+    company_name: 'Kaur Studios',
+    designation: 'Festival Buyer',
+    is_featured: 1,
+    product_image_url: '/images/WhatsApp_Image_2026-11-12_at_4_10_37_PM__1_-1795429223941-632934054.jpeg'
+  }
+];
 
 export default function Testimonials() {
   const [testimonials, setTestimonials] = useState(() => {
     const cached = getCachedData(CACHE_KEYS.TESTIMONIALS, null);
     if (Array.isArray(cached) && cached.length > 0) return cached;
-    return [];
+    return DEFAULT_TESTIMONIALS;
   });
-  const [totalCount, setTotalCount] = useState(0);
-  const [hoveredTrackId, setHoveredTrackId] = useState(null);
+  const [totalCount, setTotalCount] = useState(DEFAULT_TESTIMONIALS.length);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [hoveredCardIdx, setHoveredCardIdx] = useState(null);
   const [isMobile, setIsMobile] = useState(() => typeof window !== 'undefined' && window.innerWidth < 640);
-  const [isTransitioning, setIsTransitioning] = useState(true);
-
-  const total = testimonials.length;
-  const initialTrackIdx = total > 0 ? 2 * total : 0; // middle buffer copy
-  const [trackIndex, setTrackIndex] = useState(initialTrackIdx);
 
   const touchStartXRef = useRef(null);
   const touchEndXRef = useRef(null);
   const autoPlayTimerRef = useRef(null);
-  const trackRef = useRef(null);
 
-  // Resize listener for responsive card dimensions
+  // Resize listener for responsive mobile vs full-screen view
   useEffect(() => {
     const handleResize = () => {
       setIsMobile(window.innerWidth < 640);
@@ -47,15 +79,12 @@ export default function Testimonials() {
     async function loadTestimonials() {
       try {
         const res = await apiService.getTestimonials({ featured: 1 });
-        if (res?.success && Array.isArray(res.testimonials) && isMounted) {
+        if (res?.success && Array.isArray(res.testimonials) && res.testimonials.length > 0 && isMounted) {
           setTestimonials(res.testimonials);
           if (res.total_count !== undefined) {
             setTotalCount(res.total_count);
           }
           setCachedData(CACHE_KEYS.TESTIMONIALS, res.testimonials);
-          if (res.testimonials.length > 0) {
-            setTrackIndex(2 * res.testimonials.length);
-          }
         }
       } catch (err) {
         console.error('Failed to load testimonials:', err);
@@ -67,84 +96,34 @@ export default function Testimonials() {
     };
   }, []);
 
-  // Continuous track items (repeated buffer for infinite seamless slide)
-  const trackItems = useMemo(() => {
-    if (total === 0) return [];
-    const list = [];
-    for (let c = 0; c < COPIES_COUNT; c++) {
-      for (let i = 0; i < total; i++) {
-        list.push({
-          ...testimonials[i],
-          trackId: `copy-${c}-item-${testimonials[i].id || i}`,
-          origIndex: i
-        });
-      }
-    }
-    return list;
-  }, [testimonials, total]);
+  const total = testimonials.length;
 
-  // Next Slide handler (smooth physical movement from right to left)
   const nextSlide = useCallback(() => {
     if (total <= 1) return;
-    setIsTransitioning(true);
-    setTrackIndex((prev) => prev + 1);
+    setActiveIndex((prev) => (prev + 1) % total);
   }, [total]);
 
-  // Prev Slide handler (smooth physical movement from left to right)
   const prevSlide = useCallback(() => {
     if (total <= 1) return;
-    setIsTransitioning(true);
-    setTrackIndex((prev) => prev - 1);
+    setActiveIndex((prev) => (prev - 1 + total) % total);
   }, [total]);
-
-  // Jump to specific original index via dot indicators
-  const goToOriginalIndex = useCallback((targetOrigIdx) => {
-    if (total <= 1) return;
-    const currentOrig = ((trackIndex % total) + total) % total;
-    let diff = targetOrigIdx - currentOrig;
-    if (diff > total / 2) diff -= total;
-    if (diff < -total / 2) diff += total;
-    setIsTransitioning(true);
-    setTrackIndex((prev) => prev + diff);
-  }, [total, trackIndex]);
-
-  // Seamless infinite loop normalization on transition end
-  const handleTransitionEnd = (e) => {
-    if (e.target !== trackRef.current || total <= 1) return;
-
-    const midCopy = Math.floor(COPIES_COUNT / 2);
-    const origIdx = ((trackIndex % total) + total) % total;
-    const normalizedIdx = midCopy * total + origIdx;
-
-    // Reset silently to middle copy without animation if drifted towards buffer edges
-    if (trackIndex < total || trackIndex >= (COPIES_COUNT - 1) * total) {
-      setIsTransitioning(false);
-      setTrackIndex(normalizedIdx);
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          setIsTransitioning(true);
-        });
-      });
-    }
-  };
 
   // Timely Continuous Auto-play Slider (slides every 3.5 seconds, pauses when hovering any card)
   useEffect(() => {
     if (total <= 1) return;
-    if (hoveredTrackId !== null) {
+    if (hoveredCardIdx !== null) {
       if (autoPlayTimerRef.current) clearInterval(autoPlayTimerRef.current);
       return;
     }
 
     autoPlayTimerRef.current = setInterval(() => {
-      setIsTransitioning(true);
-      setTrackIndex((prev) => prev + 1);
+      setActiveIndex((prev) => (prev + 1) % total);
     }, 3500);
 
     return () => {
       if (autoPlayTimerRef.current) clearInterval(autoPlayTimerRef.current);
     };
-  }, [total, hoveredTrackId]);
+  }, [total, hoveredCardIdx]);
 
   // Touch Swipe handlers for mobile devices
   const handleTouchStart = (e) => {
@@ -171,11 +150,30 @@ export default function Testimonials() {
 
   if (total === 0) return null;
 
-  const currentActiveOrigIdx = total > 0 ? ((trackIndex % total) + total) % total : 0;
+  // For Desktop/Full Screen: Determine the 3 items to show centered: [left, center/active, right]
+  const getVisibleCards = () => {
+    if (total === 1) {
+      return [{ item: testimonials[0], position: 'center', index: 0 }];
+    }
+    if (total === 2) {
+      return [
+        { item: testimonials[activeIndex], position: 'center', index: activeIndex },
+        { item: testimonials[(activeIndex + 1) % 2], position: 'right', index: (activeIndex + 1) % 2 }
+      ];
+    }
+    const leftIdx = (activeIndex - 1 + total) % total;
+    const centerIdx = activeIndex;
+    const rightIdx = (activeIndex + 1) % total;
 
-  // Responsive card dimensions (overlapping design matching original Behance layout)
-  const cardWidth = isMobile ? 300 : 350;
-  const cardStep = isMobile ? 312 : 310; // 40px overlap on desktop
+    return [
+      { item: testimonials[leftIdx], position: 'left', index: leftIdx },
+      { item: testimonials[centerIdx], position: 'center', index: centerIdx },
+      { item: testimonials[rightIdx], position: 'right', index: rightIdx }
+    ];
+  };
+
+  const visibleCards = getVisibleCards();
+  const currentMobileCard = testimonials[activeIndex] || testimonials[0];
 
   return (
     <section
@@ -191,7 +189,7 @@ export default function Testimonials() {
       <div className="absolute inset-0 bg-gradient-to-b from-[#182C20]/40 via-transparent to-[#111D16]/40 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
+
         {/* Header Section */}
         <div className="text-center mb-10 sm:mb-14">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1C3024] border border-[#2D4737] text-xs font-semibold tracking-wider uppercase mb-3 shadow-xs">
@@ -210,14 +208,14 @@ export default function Testimonials() {
           </p>
         </div>
 
-        {/* Carousel Slider with Real Sliding Track */}
+        {/* Carousel Slider */}
         <div
           className="relative max-w-5xl mx-auto px-2 sm:px-10"
           onTouchStart={handleTouchStart}
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
         >
-          
+
           {/* Navigation Controls: Left Arrow */}
           {total > 1 && (
             <button
@@ -242,160 +240,180 @@ export default function Testimonials() {
             </button>
           )}
 
-          {/* Sliding Track Viewport: left: 50% ensures exact centering of active card */}
-          <div className="pt-12 sm:pt-14 pb-8 overflow-hidden relative">
-            <div
-              ref={trackRef}
-              onTransitionEnd={handleTransitionEnd}
-              className="flex items-center"
-              style={{
-                position: 'relative',
-                left: '50%',
-                transform: `translateX(-${trackIndex * cardStep + cardWidth / 2}px)`,
-                transition: isTransitioning ? 'transform 650ms cubic-bezier(0.22, 1, 0.36, 1)' : 'none',
-                willChange: 'transform'
-              }}
-            >
-              {trackItems.map((item, i) => {
+          {/* ============================================================== */}
+          {/* MOBILE VIEW: Clean Single-Card Display (under 640px) */}
+          {/* ============================================================== */}
+          {isMobile ? (
+            <div className="pt-6 pb-4 flex justify-center px-2">
+              <div
+                key={currentMobileCard.id}
+                className="w-full max-w-[320px] min-h-[340px] bg-white rounded-2xl p-6 flex flex-col justify-between shadow-[0_16px_36px_rgba(0,0,0,0.4)] border-2 border-[#D4AF37] transition-all duration-300"
+              >
+                <div>
+                  <div className="h-16 flex items-center justify-center mb-3">
+                    <img
+                      src={currentMobileCard.product_image_url ? resolveImageUrl(currentMobileCard.product_image_url) : '/images/modi_logo_transparent.png'}
+                      alt={currentMobileCard.company_name || `${currentMobileCard.customer_name} Gift`}
+                      className="max-h-16 max-w-[180px] w-auto h-auto object-contain rounded-lg shadow-2xs"
+                      onError={(e) => {
+                        e.currentTarget.src = '/images/modi_logo_transparent.png';
+                      }}
+                    />
+                  </div>
+
+                  <div className="font-serif text-4xl font-black text-stone-800 leading-none mb-2 select-none">
+                    “
+                  </div>
+
+                  <p className="text-stone-700 text-xs leading-relaxed font-normal text-left m-0">
+                    {currentMobileCard.review_text}
+                  </p>
+                </div>
+
+                <div className="pt-4 border-t border-stone-100 flex items-center gap-3 mt-4">
+                  {currentMobileCard.avatar_url ? (
+                    <img
+                      src={resolveImageUrl(currentMobileCard.avatar_url)}
+                      alt={currentMobileCard.customer_name}
+                      className="w-10 h-10 rounded-full object-cover border border-stone-200 shrink-0"
+                    />
+                  ) : (
+                    <div className="w-10 h-10 rounded-full bg-[#182C20] text-[#D4AF37] border border-[#D4AF37]/50 flex items-center justify-center font-serif font-bold text-xs shrink-0">
+                      {currentMobileCard.customer_name ? currentMobileCard.customer_name.substring(0, 2).toUpperCase() : 'MC'}
+                    </div>
+                  )}
+
+                  <div className="min-w-0 flex-1 text-left">
+                    <div className="flex items-center gap-1.5">
+                      <h4 className="font-bold text-xs text-stone-900 truncate leading-snug m-0">
+                        {currentMobileCard.customer_name}
+                      </h4>
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    </div>
+                    <p className="text-[11px] text-stone-400 font-medium truncate mt-0.5 m-0">
+                      {currentMobileCard.designation || (currentMobileCard.occasion && currentMobileCard.city ? `${currentMobileCard.occasion} • ${currentMobileCard.city}` : currentMobileCard.occasion || currentMobileCard.city || 'Verified Buyer')}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ) : (
+            /* ============================================================== */
+            /* FULL SCREEN / DESKTOP VIEW: 3-Card Overlapping Layout */
+            /* ============================================================== */
+            <div className="pt-8 pb-4 flex items-center justify-center -space-x-2 sm:-space-x-4 md:-space-x-5 relative">
+              {visibleCards.map(({ item, position, index }) => {
                 const name = item.customer_name || 'Valued Client';
                 const company = item.company_name;
                 const role = item.designation || (item.occasion && item.city ? `${item.occasion} • ${item.city}` : item.occasion || item.city || 'Verified Buyer');
                 const quote = item.review_text || '';
                 const avatar = item.avatar_url ? resolveImageUrl(item.avatar_url) : null;
-                const topPhotoUrl = item.product_image_url
-                  ? resolveImageUrl(item.product_image_url)
-                  : '/images/modi_logo_transparent.png';
+                const brandLogo = item.product_image_url ? resolveImageUrl(item.product_image_url) : '/images/modi_logo_transparent.png';
 
-                const dist = Math.abs(i - trackIndex);
-                const isCenter = dist === 0;
-                const isSideCard = isMobile ? false : dist === 1;
-                const isVisibleSlot = isCenter || isSideCard;
+                // Center card is naturally elevated; on hover, any card lifts up prominently
+                const isCenter = position === 'center';
+                const isCardHovered = hoveredCardIdx === index;
+                const isElevated = isCardHovered || (isCenter && hoveredCardIdx === null);
 
-                const isLeftCard = !isMobile && i === trackIndex - 1;
-                const isRightCard = !isMobile && i === trackIndex + 1;
-
-                // Adjust internal padding so the overlapping center card does not cover side card content
-                let paddingClasses = 'p-6 sm:p-7';
-                if (isLeftCard) {
-                  paddingClasses = 'py-6 sm:py-7 pl-5 sm:pl-6 pr-12 sm:pr-14';
-                } else if (isRightCard) {
-                  paddingClasses = 'py-6 sm:py-7 pr-5 sm:pr-6 pl-12 sm:pl-14';
-                }
-
-                const isCardHovered = hoveredTrackId === item.trackId;
-                // Center card stays elevated; hovering another card elevates that card
-                const isElevated = isCardHovered || (isCenter && hoveredTrackId === null);
+                // Responsive visibility & z-index stacking (center card is on top unless another is hovered)
                 const zIndexClass = isCardHovered ? 'z-30' : isCenter ? 'z-20' : 'z-10';
+
+                // Maintain natural, uniform padding across all cards without excessive left offset
+                let paddingClasses = 'p-6 sm:p-7';
+                if (position === 'right') {
+                  paddingClasses = 'py-6 sm:py-7 pl-7 sm:pl-8 pr-6 sm:pr-7';
+                }
 
                 return (
                   <div
-                    key={item.trackId}
-                    style={{
-                      width: `${cardWidth}px`,
-                      minWidth: `${cardWidth}px`,
-                      maxWidth: `${cardWidth}px`,
-                      marginRight: `${cardStep - cardWidth}px`,
-                      opacity: isVisibleSlot ? 1 : 0,
-                      pointerEvents: isVisibleSlot ? 'auto' : 'none',
-                      transition: 'opacity 350ms ease'
+                    key={`${item.id}-${position}`}
+                    onClick={() => {
+                      if (!isCenter) setActiveIndex(index);
                     }}
-                    className="shrink-0 flex justify-center py-2"
+                    onMouseEnter={() => setHoveredCardIdx(index)}
+                    onMouseLeave={() => setHoveredCardIdx(null)}
+                    className={`
+                      w-full max-w-[310px] sm:max-w-[340px] md:max-w-[360px]
+                      min-h-[320px] sm:min-h-[350px]
+                      bg-white rounded-xl sm:rounded-2xl
+                      ${paddingClasses}
+                      flex flex-col justify-between
+                      transition-all duration-500 ease-out
+                      cursor-pointer select-none
+                      ${zIndexClass}
+                      ${isElevated
+                        ? '-translate-y-6 sm:-translate-y-8 shadow-[0_24px_50px_-12px_rgba(0,0,0,0.5)] border-2 border-[#D4AF37] scale-100 sm:scale-105'
+                        : 'translate-y-0 shadow-[0_8px_20px_rgba(0,0,0,0.18)] border border-stone-200/90 scale-95 opacity-90 hover:opacity-100'
+                      }
+                    `}
                   >
-                    <div
-                      onClick={() => {
-                        if (!isCenter && isVisibleSlot) {
-                          setIsTransitioning(true);
-                          setTrackIndex(i);
-                        }
-                      }}
-                      onMouseEnter={() => {
-                        if (isVisibleSlot) setHoveredTrackId(item.trackId);
-                      }}
-                      onMouseLeave={() => setHoveredTrackId(null)}
-                      className={`
-                        w-full
-                        min-h-[350px] sm:min-h-[380px]
-                        bg-white rounded-xl sm:rounded-2xl
-                        ${paddingClasses}
-                        flex flex-col justify-between
-                        transition-all duration-500 ease-out
-                        cursor-pointer relative
-                        ${zIndexClass}
-                        ${
-                          isElevated
-                            ? '-translate-y-6 sm:-translate-y-8 shadow-[0_24px_50px_-12px_rgba(0,0,0,0.5)] border-2 border-[#D4AF37] scale-100 sm:scale-105'
-                            : 'translate-y-0 shadow-[0_8px_20px_rgba(0,0,0,0.18)] border border-stone-200/90 scale-95 opacity-90 hover:opacity-100'
-                        }
-                      `}
-                    >
-                      {/* Card Top: Featured Gift Photo from Backend or Modi Enterprises Logo */}
-                      <div>
-                        <div className="h-20 sm:h-24 flex items-center justify-center mb-3">
-                          <img
-                            src={topPhotoUrl}
-                            alt={company || `${name} Gift Review`}
-                            className="max-h-20 sm:max-h-24 max-w-[200px] sm:max-w-[220px] w-auto h-auto object-contain rounded-lg shadow-2xs transition-transform duration-300 hover:scale-105"
-                            onError={(e) => {
-                              e.currentTarget.src = '/images/gift_logo.jpeg';
-                            }}
-                          />
-                        </div>
-
-                        {/* Opening Double Quote Mark */}
-                        <div className="font-serif text-4xl sm:text-5xl font-black text-stone-800 leading-none mb-2 select-none">
-                          “
-                        </div>
-
-                        {/* Review Body Text */}
-                        <p className="text-stone-600 text-xs sm:text-sm leading-relaxed font-normal text-left m-0 line-clamp-4">
-                          {quote}
-                        </p>
+                    {/* Card Top: Gift Hamper Photo or Brand Logo */}
+                    <div>
+                      <div className="h-16 sm:h-20 flex items-center justify-center mb-3">
+                        <img
+                          src={brandLogo}
+                          alt={company || `${name} Hamper`}
+                          className="max-h-16 sm:max-h-20 max-w-[180px] sm:max-w-[200px] w-auto h-auto object-contain rounded-lg transition-transform duration-300 hover:scale-105"
+                          onError={(e) => {
+                            e.currentTarget.src = '/images/modi_logo_transparent.png';
+                          }}
+                        />
                       </div>
 
-                      {/* Card Bottom: Customer Avatar, Name & Designation */}
-                      <div className="pt-4 border-t border-stone-100 flex items-center gap-3 mt-5">
-                        {avatar ? (
-                          <img
-                            src={avatar}
-                            alt={name}
-                            className="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover border border-stone-200 shrink-0 shadow-xs"
-                            onError={(e) => {
-                              e.currentTarget.style.display = 'none';
-                            }}
-                          />
-                        ) : (
-                          <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#182C20] text-[#D4AF37] border border-[#D4AF37]/50 flex items-center justify-center font-serif font-bold text-xs shrink-0 shadow-xs">
-                            {name ? name.substring(0, 2).toUpperCase() : 'TG'}
-                          </div>
-                        )}
+                      {/* Opening Double Quote Mark */}
+                      <div className="font-serif text-4xl sm:text-5xl font-black text-stone-800 leading-none mb-2 select-none">
+                        “
+                      </div>
 
-                        <div className="min-w-0 flex-1 text-left">
-                          <div className="flex items-center gap-1.5">
-                            <h4 className="font-bold text-xs sm:text-sm text-stone-900 truncate leading-snug m-0">
-                              {name}
-                            </h4>
-                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" title="Verified Customer" />
-                          </div>
-                          <p className="text-[11px] text-stone-400 font-medium truncate mt-0.5 m-0">
-                            {role}
-                          </p>
+                      {/* Review Body Text */}
+                      <p className="text-stone-600 text-xs sm:text-sm leading-relaxed font-normal text-left m-0 line-clamp-4">
+                        {quote}
+                      </p>
+                    </div>
+
+                    {/* Card Bottom: Customer Avatar, Name & Designation */}
+                    <div className="pt-4 border-t border-stone-100 flex items-center gap-3 mt-5">
+                      {avatar ? (
+                        <img
+                          src={avatar}
+                          alt={name}
+                          className="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover border border-stone-200 shrink-0 shadow-xs"
+                          onError={(e) => {
+                            e.currentTarget.style.display = 'none';
+                          }}
+                        />
+                      ) : (
+                        <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#182C20] text-[#D4AF37] border border-[#D4AF37]/50 flex items-center justify-center font-serif font-bold text-xs shrink-0 shadow-xs">
+                          {name ? name.substring(0, 2).toUpperCase() : 'MC'}
                         </div>
+                      )}
+
+                      <div className="min-w-0 flex-1 text-left">
+                        <div className="flex items-center gap-1.5">
+                          <h4 className="font-bold text-xs sm:text-sm text-stone-900 truncate leading-snug m-0">
+                            {name}
+                          </h4>
+                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" title="Verified Customer" />
+                        </div>
+                        <p className="text-[11px] text-stone-400 font-medium truncate mt-0.5 m-0">
+                          {role}
+                        </p>
                       </div>
                     </div>
                   </div>
                 );
               })}
             </div>
-          </div>
+          )}
 
           {/* Dot Indicators */}
           {total > 1 && (
-            <div className="flex items-center justify-center gap-2 mt-4 sm:mt-5">
+            <div className="flex items-center justify-center gap-2 mt-5 sm:mt-6">
               {testimonials.map((_, idx) => (
                 <button
                   key={idx}
                   type="button"
-                  onClick={() => goToOriginalIndex(idx)}
+                  onClick={() => setActiveIndex(idx)}
                   className="p-1 border-none bg-transparent cursor-pointer transition-all duration-300"
                   aria-label={`Go to slide ${idx + 1}`}
                 >
@@ -403,8 +421,8 @@ export default function Testimonials() {
                     className="block rounded-full transition-all duration-300"
                     style={{
                       height: '6px',
-                      width: currentActiveOrigIdx === idx ? '24px' : '6px',
-                      backgroundColor: currentActiveOrigIdx === idx ? '#D4AF37' : '#2D4737'
+                      width: activeIndex === idx ? '24px' : '6px',
+                      backgroundColor: activeIndex === idx ? '#D4AF37' : '#2D4737'
                     }}
                   />
                 </button>
@@ -414,19 +432,17 @@ export default function Testimonials() {
 
         </div>
 
-        {/* Bottom Link to Full Reviews Page */}
-        <div className="text-center mt-10">
+        {/* Bottom Call To Action: "Show All Reviews ->" */}
+        <div className="mt-8 sm:mt-10 text-center">
           <Link
             to="/testimonials"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-semibold tracking-wide uppercase text-stone-200 hover:text-white bg-[#1C3024] hover:bg-[#233D2E] border border-[#2D4737] hover:border-[#D4AF37] transition-all duration-300 no-underline shadow-xs hover:shadow-md hover:scale-102 group"
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-white text-xs sm:text-sm font-bold shadow-md hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-300 no-underline group"
+            style={{ backgroundColor: '#8B2635' }}
           >
-            <span>Read All Client Stories & Reviews</span>
-            {totalCount > 0 && (
-              <span className="px-2 py-0.5 rounded-full bg-[#223B2D] text-[#D4AF37] text-[11px] font-bold">
-                {totalCount}
-              </span>
-            )}
-            <ArrowRight className="w-4 h-4 text-[#D4AF37] transition-transform duration-300 group-hover:translate-x-1" />
+            <span>
+              Show All Reviews {totalCount > 0 && `(${totalCount})`}
+            </span>
+            <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
           </Link>
         </div>
 

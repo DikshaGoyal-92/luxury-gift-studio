@@ -36,7 +36,7 @@ router.post('/', async (req, res) => {
       return res.status(200).json({
         success: true,
         alreadySubscribed: true,
-        message: 'You are already subscribed to The Gift Studio newsletter!'
+        message: 'You are already subscribed to Modi Creations newsletter!'
       });
     }
 

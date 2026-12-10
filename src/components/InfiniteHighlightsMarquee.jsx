@@ -95,14 +95,14 @@ export default function InfiniteHighlightsMarquee() {
 
       {/* Continuous Infinite Logo Marquee */}
       <div className="relative w-full overflow-hidden marquee-container group/marquee">
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-24 sm:w-44 bg-gradient-to-r from-[#15241B] via-[#15241B]/80 to-transparent z-10" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-24 sm:w-44 bg-gradient-to-l from-[#15241B] via-[#15241B]/80 to-transparent z-10" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-28 sm:w-48 lg:w-64 bg-gradient-to-r from-[#15241B] via-[#15241B]/90 to-transparent z-10" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-28 sm:w-48 lg:w-64 bg-gradient-to-l from-[#15241B] via-[#15241B]/90 to-transparent z-10" />
 
-        <div className="marquee-track flex items-center gap-4 sm:gap-5 py-2">
+        <div className="marquee-track flex items-center gap-4 sm:gap-6 lg:gap-8 py-3">
           {duplicatedCards.map((card, idx) => (
             <div
               key={`${card.id || idx}-${idx}`}
-              className="shrink-0 w-32 sm:w-36 h-20 sm:h-22 bg-gradient-to-b from-[#F7F3EC] to-[#EAE2D3] rounded-xl sm:rounded-2xl border border-[#D8CEBC] shadow-[0_4px_16px_rgba(0,0,0,0.18)] hover:border-[#8B2635] hover:shadow-[0_10px_24px_rgba(139,38,53,0.22)] hover:-translate-y-0.5 hover:scale-[1.03] transition-all duration-300 flex items-center justify-center p-2.5 sm:p-3 cursor-pointer group"
+              className="shrink-0 w-36 sm:w-44 md:w-48 lg:w-52 h-20 sm:h-24 md:h-26 lg:h-28 bg-gradient-to-b from-[#FDFBF7] to-[#EFE7D8] rounded-xl sm:rounded-2xl border border-[#D8CEBC]/90 shadow-[0_4px_16px_rgba(0,0,0,0.18)] hover:border-[#D4AF37] hover:shadow-[0_12px_28px_rgba(212,175,55,0.25)] hover:-translate-y-1 hover:scale-[1.04] transition-all duration-300 flex items-center justify-center p-3 sm:p-4 cursor-pointer group"
             >
               <PureBrandLogo card={card} />
             </div>

@@ -54,7 +54,7 @@ export default function ProductsPage({ onShowToast }) {
     description: '',
     rating: 4.8,
     reviews: 8,
-    brand: 'THE GIFT STUDIO',
+    brand: 'MODI CREATIONS',
     discountBadge: ''
   };
 
@@ -208,7 +208,7 @@ export default function ProductsPage({ onShowToast }) {
       description: product.description || '',
       rating: product.rating || 4.8,
       reviews: product.reviews || 8,
-      brand: product.brand || 'THE GIFT STUDIO',
+      brand: product.brand || 'MODI CREATIONS',
       discountBadge: product.discountBadge || ''
     });
 
@@ -380,7 +380,7 @@ export default function ProductsPage({ onShowToast }) {
       description: formData.description.trim(),
       rating: Number(formData.rating) || 4.8,
       reviews: parseInt(formData.reviews, 10) || 8,
-      brand: formData.brand.trim() || 'THE GIFT STUDIO',
+      brand: formData.brand.trim() || 'MODI CREATIONS',
       discountBadge: formData.discountBadge.trim()
     };
 

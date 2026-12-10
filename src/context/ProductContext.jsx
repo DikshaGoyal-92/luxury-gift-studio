@@ -50,7 +50,7 @@ export function ProductProvider({ children }) {
       description: newProduct.description?.trim() || '',
       rating: newProduct.rating || 4.8,
       reviews: newProduct.reviews || 8,
-      brand: newProduct.brand || 'THE GIFT STUDIO',
+      brand: newProduct.brand || 'MODI CREATIONS',
       discountBadge: newProduct.discountBadge || ''
     };
 
