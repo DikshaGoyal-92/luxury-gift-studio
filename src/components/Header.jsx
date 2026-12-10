@@ -684,7 +684,7 @@ const Header = ({
 
             <div className="pt-2 border-t border-[#2D4737] space-y-1">
               <Link
-                to="/about"
+                to="/company-profile"
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="block w-full text-left py-2 hover:text-[#D4AF37] font-semibold no-underline text-[#E4EFE7]"
               >

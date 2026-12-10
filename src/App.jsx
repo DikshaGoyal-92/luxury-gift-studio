@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
@@ -62,7 +62,9 @@ export default function App() {
 
               <Routes>
                 <Route path="/" element={<HomePage />} />
-                <Route path="/about" element={<AboutPage />} />
+                <Route path="/company-profile" element={<AboutPage />} />
+                <Route path="/companys-profile" element={<Navigate to="/company-profile" replace />} />
+                <Route path="/about" element={<Navigate to="/company-profile" replace />} />
 
                 <Route path="/category" element={<CategoryCollectionPage />} />
                 <Route path="/category/:slug" element={<CategoryCollectionPage />} />

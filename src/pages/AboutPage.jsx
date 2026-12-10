@@ -7,94 +7,113 @@ import {
   Sparkles,
   Gift,
   ShieldCheck,
-  Truck,
-  Star,
+  CheckCircle2,
+  Building,
   MapPin,
   Quote
 } from '../components/FaIcons';
 import { STORE_INFO } from '../data/giftStudioData';
 
-// Theme Presets for Client Demonstrations
-const THEMES = {
-  lime: {
-    id: 'lime',
-    label: 'Fresh Lime Green',
-    badge: '🌿 Lime Theme',
-    pageBg: 'linear-gradient(180deg, #E8F3E6 0%, #E2EFE0 50%, #E8F3E6 100%)',
-    pageText: '#1A2E20',
-    cardBg: 'linear-gradient(135deg, #F5FAF3 0%, #E9F3E7 100%)',
-    cardBorder: '#BCD8BE',
-    headingColor: '#15241B',
-    accentColor: '#2D6A4F',
-    subTextColor: '#4A5568',
-    subCardBg: 'rgba(223, 236, 224, 0.9)',
-    subCardBorder: '#B5CEB7',
-    subCardHoverBg: '#FFFFFF',
-    subCardHoverBorder: '#2D6A4F',
-    badgeBg: '#DFECE0',
-    badgeText: '#2D6A4F',
-    badgeBorder: '#A8CBAA',
-    statNumber: '#15241B',
-    statLabel: '#4A5568',
-    quoteBg: '#15241B',
-    quoteBorder: '#4E8B5E',
-    quoteText: '#FFFFFF',
-    quoteAccent: '#A3E635'
-  },
-  dark: {
-    id: 'dark',
-    label: 'Dark Emerald & Gold / Red',
-    badge: '🌲 Dark & Gold/Red',
-    pageBg: '#15241B',
-    pageText: '#E5E7EB',
-    cardBg: 'linear-gradient(135deg, #1C2F24 0%, #15241B 100%)',
-    cardBorder: 'rgba(244, 201, 93, 0.45)',
-    headingColor: '#FFFFFF',
-    accentColor: '#FFE082',
-    subTextColor: '#D1D5DB',
-    subCardBg: 'rgba(17, 29, 22, 0.85)',
-    subCardBorder: 'rgba(212, 175, 55, 0.35)',
-    subCardHoverBg: '#223B2D',
-    subCardHoverBorder: '#FFE082',
-    badgeBg: '#8B2635', // Modi royal red
-    badgeText: '#FFE082', // Yellowish gold
-    badgeBorder: 'rgba(244, 201, 93, 0.7)',
-    statNumber: '#FFE082',
-    statLabel: '#CBD5E1',
-    quoteBg: '#0F1A13',
-    quoteBorder: '#C83232', // Red accent border
-    quoteText: '#FFFFFF',
-    quoteAccent: '#FFE082'
-  },
-  ivory: {
-    id: 'ivory',
-    label: 'Royal Ivory & Warm Cream',
-    badge: '🥛 Royal Ivory',
-    pageBg: '#FAF7F2',
-    pageText: '#1A202C',
-    cardBg: '#FFFFFF',
-    cardBorder: '#E2D9C8',
-    headingColor: '#15241B',
-    accentColor: '#B8860B',
-    subTextColor: '#4B5563',
-    subCardBg: '#FAF7F2',
-    subCardBorder: '#E5E0D8',
-    subCardHoverBg: '#FFFFFF',
-    subCardHoverBorder: '#B8860B',
-    badgeBg: '#15241B',
-    badgeText: '#D4AF37',
-    badgeBorder: '#D4AF37',
-    statNumber: '#15241B',
-    statLabel: '#4B5563',
-    quoteBg: '#15241B',
-    quoteBorder: '#D4AF37',
-    quoteText: '#FFFFFF',
-    quoteAccent: '#FFE082'
-  }
+const ROYAL_IVORY_THEME = {
+  id: 'ivory',
+  label: 'Royal Ivory & Warm Cream',
+  pageBg: '#FAF7F2',
+  pageText: '#1A202C',
+  cardBg: '#FFFFFF',
+  cardBorder: '#E2D9C8',
+  headingColor: '#15241B',
+  accentColor: '#B8860B',
+  subTextColor: '#4B5563',
+  subCardBg: '#FAF7F2',
+  subCardBorder: '#E5E0D8',
+  subCardHoverBg: '#FFFFFF',
+  subCardHoverBorder: '#B8860B',
+  badgeBg: '#15241B',
+  badgeText: '#D4AF37',
+  badgeBorder: '#D4AF37',
+  statNumber: '#15241B',
+  statLabel: '#4B5563',
+  quoteBg: '#15241B',
+  quoteBorder: '#D4AF37',
+  quoteText: '#FFFFFF',
+  quoteAccent: '#FFE082'
 };
 
+const HIGHLIGHTS = [
+  { value: '1993', label: 'Established Since' },
+  { value: 'In-House', label: 'Machinery & Team' },
+  { value: 'Zero', label: 'Quality Compromise' },
+  { value: 'MNCs', label: '& Corporate Teams' }
+];
+
+const CORE_PILLARS = [
+  {
+    icon: Gift,
+    title: 'Corporate Gifting',
+    description:
+      'An esteemed firm dedicated to transforming ideas into meaningful products and memorable corporate gifting experiences since 1993.'
+  },
+  {
+    icon: Sparkles,
+    title: 'Impressive Designing',
+    description:
+      'Our dedicated in-house designing team continues to evolve with changing trends, customer expectations, and creative possibilities.'
+  },
+  {
+    icon: Building,
+    title: 'Professional Printing & Setup',
+    description:
+      'We bring corporate gifting, designing, and professional printing together under one roof with our own machinery and production team.'
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Uncompromising Quality',
+    description:
+      'Backed by years of experience and a commitment to excellence, we provide a wide range of products without ever compromising on quality.'
+  }
+];
+
+const CAPABILITIES = [
+  {
+    num: '01',
+    title: 'Corporate Gifting',
+    description:
+      'Thoughtfully crafted gifting solutions designed to turn your ideas into meaningful products and lasting impressions.'
+  },
+  {
+    num: '02',
+    title: 'Organisations & Corporate Teams',
+    description:
+      'Proudly catering to the gifting and branding requirements of organisations and corporate teams across industries.'
+  },
+  {
+    num: '03',
+    title: 'Multinational Companies (MNCs)',
+    description:
+      'Trusted partner for multinational companies (MNCs) seeking consistent branding, creative touch, and reliable execution.'
+  },
+  {
+    num: '04',
+    title: 'In-House Designing & Printing',
+    description:
+      'Impressive designing and professional printing expertise integrated seamlessly together under one roof.'
+  },
+  {
+    num: '05',
+    title: 'Own Machinery & Production Team',
+    description:
+      'Dedicated in-house setup of machinery and skilled production team ensuring complete control over timelines and finish.'
+  },
+  {
+    num: '06',
+    title: 'Wide Range, Zero Compromise',
+    description:
+      'A wide range of products built to evolve with changing trends and customer expectations without compromising on quality.'
+  }
+];
+
 export default function AboutPage() {
-  const t = THEMES.ivory;
+  const t = ROYAL_IVORY_THEME;
 
   return (
     <div
@@ -106,16 +125,17 @@ export default function AboutPage() {
       }}
     >
       <SEO
-        title="Company's Profile | Bespoke Luxury Gifting Heritage – Modi Creations"
-        description="Learn about Modi Creations by New Modi Enterprises. Discover our handcrafted luxury gift hampers, corporate collections, and bespoke celebration sets based in Patiala, Punjab."
-        keywords="about modi creations, new modi enterprises, patiala luxury gifts, bespoke gift hampers punjab, corporate gifting india"
+        title="Company's Profile | New Modi Enterprises – Corporate Gifting Since 1993"
+        description="Modi Enterprises (New Modi Enterprises), established in 1993, is an esteemed firm for Corporate Gifting, impressive designing, and professional printing under one roof — catering to organisations, corporate teams, and MNCs."
+        keywords="company profile, new modi enterprises, modi enterprises 1993, corporate gifting patiala, designing and printing, mnc corporate gifts, branding solutions"
         type="article"
         schema={{
           '@context': 'https://schema.org',
           '@type': 'AboutPage',
-          name: 'About Modi Creations',
-          description: 'Learn about Modi Creations by New Modi Enterprises, crafting luxury bespoke hampers and celebratory gifts.',
-          url: 'https://modient93.com/about'
+          name: "Company's Profile – New Modi Enterprises",
+          description:
+            'Established in 1993, New Modi Enterprises transforms ideas into meaningful products and memorable corporate gifting experiences.',
+          url: 'https://modient93.com/company-profile'
         }}
       />
 
@@ -126,7 +146,6 @@ export default function AboutPage() {
 
           {/* 1. Hero & Breadcrumb Section */}
           <div className="text-center max-w-3xl mx-auto space-y-4">
-            {/* Breadcrumb */}
             <div className="flex items-center justify-center gap-2 text-xs uppercase tracking-widest mb-2 font-semibold opacity-75">
               <Link to="/" className="hover:opacity-100 no-underline transition" style={{ color: t.subTextColor }}>
                 Home
@@ -145,7 +164,7 @@ export default function AboutPage() {
             >
               <Sparkles className="w-3.5 h-3.5" style={{ color: t.accentColor }} />
               <span className="text-[11px] sm:text-xs font-bold tracking-[0.16em] uppercase">
-                New Modi Enterprises • Since Inception
+                New Modi Enterprises • Since 1993
               </span>
             </div>
 
@@ -153,18 +172,18 @@ export default function AboutPage() {
               className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight leading-tight transition-colors duration-300"
               style={{ color: t.headingColor }}
             >
-              Crafting Thoughtful Connections &amp; <span style={{ color: t.accentColor }}>Bespoke Luxury</span>
+              A Legacy of Creativity, <span style={{ color: t.accentColor }}>Quality &amp; Trust.</span>
             </h1>
 
             <p
               className="text-sm sm:text-base leading-relaxed font-normal transition-colors duration-300"
               style={{ color: t.subTextColor }}
             >
-              Welcome to <strong>Modi Creations</strong> by New Modi Enterprises. We specialize in handcrafted luxury gift hampers, corporate prestige collections, and bespoke celebration sets designed to celebrate life's most cherished milestones.
+              We run an esteemed firm for Corporate Gifting under the name <strong>'Modi Enterprises'</strong>. Established in <strong>1993</strong>, Modi Enterprises began its journey with a vision to transform ideas into meaningful products and memorable gifting experiences.
             </p>
           </div>
 
-          {/* 2. Brand Story & Heritage Card */}
+          {/* 2. Brand Story & In-House Capabilities Card */}
           <section
             id="story-heritage-section"
             className="rounded-3xl p-6 sm:p-10 lg:p-12 shadow-lg relative overflow-hidden transition-all duration-500 hover:shadow-xl"
@@ -174,8 +193,8 @@ export default function AboutPage() {
             }}
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
-              
-              {/* Left Column: Story narrative */}
+
+              {/* Left Column: Company Profile Narrative */}
               <div className="lg:col-span-7 space-y-5 text-left">
                 <div
                   className="inline-block px-3.5 py-1 rounded-full text-xs font-bold tracking-wider uppercase transition-colors"
@@ -185,26 +204,30 @@ export default function AboutPage() {
                     border: `1px solid ${t.badgeBorder}`
                   }}
                 >
-                  Our Heritage &amp; Vision
+                  Under One Roof
                 </div>
 
                 <h2
                   className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold leading-snug transition-colors duration-300"
                   style={{ color: t.headingColor }}
                 >
-                  Gifting is Not an Obligation, <br className="hidden sm:inline" />
-                  <span style={{ color: t.accentColor }}>It is an Art of Heartfelt Expression.</span>
+                  Transforming Ideas Into <br className="hidden sm:inline" />
+                  <span style={{ color: t.accentColor }}>Meaningful Products.</span>
                 </h2>
 
                 <p className="text-sm sm:text-base leading-relaxed" style={{ color: t.subTextColor }}>
-                  Located in the historic craft hub of <strong>Patiala, Punjab</strong>, <strong>New Modi Enterprises</strong> established <strong>Modi Creations</strong> with a clear vision: to redefine modern Indian gifting. Whether it is a grand wedding celebration, Diwali corporate gifting, a milestone anniversary, or an intimate birthday, our creations turn every occasion into a sensory celebration.
+                  Over the years, we have developed our expertise in <strong>Corporate Gifting</strong>, <strong>impressive designing</strong>, and <strong>professional printing</strong> experience — bringing everything together under one roof. We have our own setup of machinery and team for designing and production.
                 </p>
 
                 <p className="text-sm sm:text-base leading-relaxed" style={{ color: t.subTextColor }}>
-                  Every hamper is conceptualized with passion — combining hand-picked artisanal treats, custom leatherette accessories, designer keepsake boxes, and personalized notes that leave a lasting emotional impression on your loved ones and corporate associates.
+                  We proudly cater to the gifting and branding requirements of <strong>organisations</strong>, <strong>corporate teams</strong>, and <strong>multinational companies (MNCs)</strong>.
                 </p>
 
-                {/* Atelier Location Bar with Interactive Hover Effect */}
+                <p className="text-sm sm:text-base leading-relaxed" style={{ color: t.subTextColor }}>
+                  With years of experience and a commitment to excellence, we continue to evolve with changing trends, customer expectations, and creative possibilities. We provide a wide range of products and never compromise on the quality of products.
+                </p>
+
+                {/* Location Bar */}
                 <div
                   id="atelier-hub-bar"
                   className="p-4 rounded-2xl transition-all duration-300 hover:translate-x-1.5 group cursor-pointer"
@@ -237,7 +260,7 @@ export default function AboutPage() {
                         className="font-bold block mb-0.5 transition-colors"
                         style={{ color: t.headingColor }}
                       >
-                        Atelier &amp; Manufacturing Hub
+                        New Modi Enterprises • Designing &amp; Production Setup
                       </span>
                       <span className="leading-relaxed block" style={{ color: t.subTextColor }}>
                         {STORE_INFO.address}
@@ -247,7 +270,7 @@ export default function AboutPage() {
                 </div>
               </div>
 
-              {/* Right Column: Visual Brand Card & 4 Key Stat Boxes */}
+              {/* Right Column: Visual Brand Card & 4 Key Highlights */}
               <div className="lg:col-span-5 space-y-4">
                 <div
                   className="relative rounded-2xl overflow-hidden shadow-md group"
@@ -255,150 +278,58 @@ export default function AboutPage() {
                 >
                   <img
                     src="/images/gift_logo.jpeg"
-                    alt="Modi Creations Showcase"
+                    alt="Modi Enterprises Showcase"
                     className="w-full h-64 sm:h-72 object-cover object-center group-hover:scale-105 transition-transform duration-700"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent flex flex-col justify-end p-6">
                     <span className="text-xs font-bold uppercase tracking-widest mb-1" style={{ color: t.accentColor }}>
-                      Pure Craftsmanship
+                      Established in 1993
                     </span>
                     <h3 className="text-white font-serif text-xl font-bold">
-                      Modi Creations Experience
+                      New Modi Enterprises
                     </h3>
                   </div>
                 </div>
 
-                {/* 4 Interactive Impact Stat Boxes with Dynamic Theme & Hover Effects */}
                 <div id="stat-boxes-container" className="grid grid-cols-2 gap-3 pt-1">
-                  
-                  {/* Box 1 */}
-                  <div
-                    className="stat-card transition-all duration-300 rounded-xl p-4 text-center group cursor-default hover:-translate-y-1 hover:shadow-lg"
-                    style={{
-                      backgroundColor: t.subCardBg,
-                      border: `1px solid ${t.subCardBorder}`
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.backgroundColor = t.subCardHoverBg;
-                      e.currentTarget.style.borderColor = t.subCardHoverBorder;
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.backgroundColor = t.subCardBg;
-                      e.currentTarget.style.borderColor = t.subCardBorder;
-                    }}
-                  >
+                  {HIGHLIGHTS.map((item) => (
                     <div
-                      className="font-serif text-2xl sm:text-3xl font-extrabold transition-colors"
-                      style={{ color: t.statNumber }}
+                      key={item.label}
+                      className="stat-card transition-all duration-300 rounded-xl p-4 text-center group cursor-default hover:-translate-y-1 hover:shadow-lg"
+                      style={{
+                        backgroundColor: t.subCardBg,
+                        border: `1px solid ${t.subCardBorder}`
+                      }}
+                      onMouseEnter={(e) => {
+                        e.currentTarget.style.backgroundColor = t.subCardHoverBg;
+                        e.currentTarget.style.borderColor = t.subCardHoverBorder;
+                      }}
+                      onMouseLeave={(e) => {
+                        e.currentTarget.style.backgroundColor = t.subCardBg;
+                        e.currentTarget.style.borderColor = t.subCardBorder;
+                      }}
                     >
-                      10,000+
+                      <div
+                        className="font-serif text-2xl sm:text-3xl font-extrabold transition-colors"
+                        style={{ color: t.statNumber }}
+                      >
+                        {item.value}
+                      </div>
+                      <div
+                        className="text-[11px] sm:text-xs font-semibold mt-1 transition-colors"
+                        style={{ color: t.statLabel }}
+                      >
+                        {item.label}
+                      </div>
                     </div>
-                    <div
-                      className="text-[11px] sm:text-xs font-semibold mt-1 transition-colors"
-                      style={{ color: t.statLabel }}
-                    >
-                      Hampers Delivered
-                    </div>
-                  </div>
-
-                  {/* Box 2 */}
-                  <div
-                    className="stat-card transition-all duration-300 rounded-xl p-4 text-center group cursor-default hover:-translate-y-1 hover:shadow-lg"
-                    style={{
-                      backgroundColor: t.subCardBg,
-                      border: `1px solid ${t.subCardBorder}`
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.backgroundColor = t.subCardHoverBg;
-                      e.currentTarget.style.borderColor = t.subCardHoverBorder;
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.backgroundColor = t.subCardBg;
-                      e.currentTarget.style.borderColor = t.subCardBorder;
-                    }}
-                  >
-                    <div
-                      className="font-serif text-2xl sm:text-3xl font-extrabold transition-colors"
-                      style={{ color: t.statNumber }}
-                    >
-                      100%
-                    </div>
-                    <div
-                      className="text-[11px] sm:text-xs font-semibold mt-1 transition-colors"
-                      style={{ color: t.statLabel }}
-                    >
-                      Bespoke Curation
-                    </div>
-                  </div>
-
-                  {/* Box 3 */}
-                  <div
-                    className="stat-card transition-all duration-300 rounded-xl p-4 text-center group cursor-default hover:-translate-y-1 hover:shadow-lg"
-                    style={{
-                      backgroundColor: t.subCardBg,
-                      border: `1px solid ${t.subCardBorder}`
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.backgroundColor = t.subCardHoverBg;
-                      e.currentTarget.style.borderColor = t.subCardHoverBorder;
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.backgroundColor = t.subCardBg;
-                      e.currentTarget.style.borderColor = t.subCardBorder;
-                    }}
-                  >
-                    <div
-                      className="font-serif text-2xl sm:text-3xl font-extrabold transition-colors"
-                      style={{ color: t.statNumber }}
-                    >
-                      500+
-                    </div>
-                    <div
-                      className="text-[11px] sm:text-xs font-semibold mt-1 transition-colors"
-                      style={{ color: t.statLabel }}
-                    >
-                      Corporate Partners
-                    </div>
-                  </div>
-
-                  {/* Box 4 */}
-                  <div
-                    className="stat-card transition-all duration-300 rounded-xl p-4 text-center group cursor-default hover:-translate-y-1 hover:shadow-lg"
-                    style={{
-                      backgroundColor: t.subCardBg,
-                      border: `1px solid ${t.subCardBorder}`
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.backgroundColor = t.subCardHoverBg;
-                      e.currentTarget.style.borderColor = t.subCardHoverBorder;
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.backgroundColor = t.subCardBg;
-                      e.currentTarget.style.borderColor = t.subCardBorder;
-                    }}
-                  >
-                    <div
-                      className="font-serif text-2xl sm:text-3xl font-extrabold transition-colors flex items-center justify-center gap-1"
-                      style={{ color: t.statNumber }}
-                    >
-                      <span>4.9</span>
-                      <Star className="w-4 h-4 fill-[#D4AF37] text-[#D4AF37] group-hover:scale-125 transition-transform duration-300" />
-                    </div>
-                    <div
-                      className="text-[11px] sm:text-xs font-semibold mt-1 transition-colors"
-                      style={{ color: t.statLabel }}
-                    >
-                      Client Satisfaction
-                    </div>
-                  </div>
-
+                  ))}
                 </div>
               </div>
 
             </div>
           </section>
 
-          {/* 3. The 4 Pillars of Our Craft */}
+          {/* 3. Our Core Strengths */}
           <section id="pillars-section" className="space-y-8 text-center">
             <div className="max-w-2xl mx-auto space-y-2">
               <span
@@ -412,123 +343,48 @@ export default function AboutPage() {
                 Why Choose Us
               </span>
               <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold transition-colors" style={{ color: t.headingColor }}>
-                The Pillars of Modi Creations
+                What Sets Modi Enterprises Apart
               </h2>
               <p className="text-xs sm:text-sm transition-colors" style={{ color: t.subTextColor }}>
-                Four uncompromising values that guide every box we pack and every ribbon we tie.
+                Years of experience, in-house production, and an unwavering commitment to excellence.
               </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              
-              {/* Pillar 1 */}
-              <div
-                className="pillar-card rounded-2xl p-6 text-left transition-all duration-300 hover:-translate-y-2 hover:shadow-xl group cursor-default"
-                style={{
-                  background: t.cardBg,
-                  border: `1px solid ${t.cardBorder}`
-                }}
-              >
-                <div
-                  className="w-12 h-12 rounded-xl transition-all duration-300 flex items-center justify-center mb-4 shadow-xs group-hover:scale-110"
-                  style={{
-                    backgroundColor: t.badgeBg,
-                    color: t.accentColor,
-                    border: `1px solid ${t.badgeBorder}`
-                  }}
-                >
-                  <Sparkles className="w-6 h-6" />
-                </div>
-                <h3 className="font-serif text-lg font-bold mb-2 transition-colors" style={{ color: t.headingColor }}>
-                  Bespoke Curation
-                </h3>
-                <p className="text-xs sm:text-sm leading-relaxed m-0" style={{ color: t.subTextColor }}>
-                  Tailored to your specific occasion, color palette, recipient taste, and budget. No cookie-cutter packages — each hamper is uniquely customized.
-                </p>
-              </div>
-
-              {/* Pillar 2 */}
-              <div
-                className="pillar-card rounded-2xl p-6 text-left transition-all duration-300 hover:-translate-y-2 hover:shadow-xl group cursor-default"
-                style={{
-                  background: t.cardBg,
-                  border: `1px solid ${t.cardBorder}`
-                }}
-              >
-                <div
-                  className="w-12 h-12 rounded-xl transition-all duration-300 flex items-center justify-center mb-4 shadow-xs group-hover:scale-110"
-                  style={{
-                    backgroundColor: t.badgeBg,
-                    color: t.accentColor,
-                    border: `1px solid ${t.badgeBorder}`
-                  }}
-                >
-                  <Gift className="w-6 h-6" />
-                </div>
-                <h3 className="font-serif text-lg font-bold mb-2 transition-colors" style={{ color: t.headingColor }}>
-                  Artisanal Excellence
-                </h3>
-                <p className="text-xs sm:text-sm leading-relaxed m-0" style={{ color: t.subTextColor }}>
-                  From genuine leatherette goods and custom keychains to handmade boxes and gold-stamped branding, craftsmanship is at our core.
-                </p>
-              </div>
-
-              {/* Pillar 3 */}
-              <div
-                className="pillar-card rounded-2xl p-6 text-left transition-all duration-300 hover:-translate-y-2 hover:shadow-xl group cursor-default"
-                style={{
-                  background: t.cardBg,
-                  border: `1px solid ${t.cardBorder}`
-                }}
-              >
-                <div
-                  className="w-12 h-12 rounded-xl transition-all duration-300 flex items-center justify-center mb-4 shadow-xs group-hover:scale-110"
-                  style={{
-                    backgroundColor: t.badgeBg,
-                    color: t.accentColor,
-                    border: `1px solid ${t.badgeBorder}`
-                  }}
-                >
-                  <ShieldCheck className="w-6 h-6" />
-                </div>
-                <h3 className="font-serif text-lg font-bold mb-2 transition-colors" style={{ color: t.headingColor }}>
-                  Signature Packaging
-                </h3>
-                <p className="text-xs sm:text-sm leading-relaxed m-0" style={{ color: t.subTextColor }}>
-                  Prestige rigid gift trunks, satin ribbons, personalized seal monograms, and tamper-proof safety packaging ensuring an awe-inspiring unboxing.
-                </p>
-              </div>
-
-              {/* Pillar 4 */}
-              <div
-                className="pillar-card rounded-2xl p-6 text-left transition-all duration-300 hover:-translate-y-2 hover:shadow-xl group cursor-default"
-                style={{
-                  background: t.cardBg,
-                  border: `1px solid ${t.cardBorder}`
-                }}
-              >
-                <div
-                  className="w-12 h-12 rounded-xl transition-all duration-300 flex items-center justify-center mb-4 shadow-xs group-hover:scale-110"
-                  style={{
-                    backgroundColor: t.badgeBg,
-                    color: t.accentColor,
-                    border: `1px solid ${t.badgeBorder}`
-                  }}
-                >
-                  <Truck className="w-6 h-6" />
-                </div>
-                <h3 className="font-serif text-lg font-bold mb-2 transition-colors" style={{ color: t.headingColor }}>
-                  Pan-India Delivery
-                </h3>
-                <p className="text-xs sm:text-sm leading-relaxed m-0" style={{ color: t.subTextColor }}>
-                  Reliable express shipping across all states, metro cities, and regional hubs. We guarantee every gift arrives fresh, intact, and right on schedule.
-                </p>
-              </div>
-
+              {CORE_PILLARS.map((pillar) => {
+                const Icon = pillar.icon;
+                return (
+                  <div
+                    key={pillar.title}
+                    className="pillar-card rounded-2xl p-6 text-left transition-all duration-300 hover:-translate-y-2 hover:shadow-xl group cursor-default"
+                    style={{
+                      background: t.cardBg,
+                      border: `1px solid ${t.cardBorder}`
+                    }}
+                  >
+                    <div
+                      className="w-12 h-12 rounded-xl transition-all duration-300 flex items-center justify-center mb-4 shadow-xs group-hover:scale-110"
+                      style={{
+                        backgroundColor: t.badgeBg,
+                        color: t.accentColor,
+                        border: `1px solid ${t.badgeBorder}`
+                      }}
+                    >
+                      <Icon className="w-6 h-6" />
+                    </div>
+                    <h3 className="font-serif text-lg font-bold mb-2 transition-colors" style={{ color: t.headingColor }}>
+                      {pillar.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm leading-relaxed m-0" style={{ color: t.subTextColor }}>
+                      {pillar.description}
+                    </p>
+                  </div>
+                );
+              })}
             </div>
           </section>
 
-          {/* 4. What We Specialize In (The 6 Cards) */}
+          {/* 4. Capabilities & Who We Serve */}
           <section
             id="craft-perfection-section"
             className="rounded-3xl p-6 sm:p-10 lg:p-12 shadow-lg space-y-8 transition-all duration-500"
@@ -546,238 +402,58 @@ export default function AboutPage() {
                   border: `1px solid ${t.badgeBorder}`
                 }}
               >
-                Collections &amp; Offerings
+                Our Expertise
               </span>
               <h2 className="font-serif text-2xl sm:text-3xl font-bold transition-colors" style={{ color: t.headingColor }}>
-                What We Craft With Perfection
+                Everything Brought Together Under One Roof
               </h2>
               <p className="text-xs sm:text-sm transition-colors" style={{ color: t.subTextColor }}>
-                Explore the breadth of our bespoke gifting solutions.
+                Evolving with changing trends, customer expectations, and creative possibilities.
               </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              
-              {/* Card 01 */}
-              <div
-                className="offering-card p-5 rounded-2xl transition-all duration-300 space-y-3 group cursor-pointer hover:-translate-y-2 hover:shadow-xl"
-                style={{
-                  backgroundColor: t.subCardBg,
-                  border: `1px solid ${t.subCardBorder}`
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.backgroundColor = t.subCardHoverBg;
-                  e.currentTarget.style.borderColor = t.subCardHoverBorder;
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.backgroundColor = t.subCardBg;
-                  e.currentTarget.style.borderColor = t.subCardBorder;
-                }}
-              >
-                <div className="flex items-center gap-3">
-                  <div
-                    className="w-9 h-9 rounded-lg transition-all duration-300 flex items-center justify-center font-bold text-xs shadow-xs group-hover:scale-110 group-hover:rotate-3"
-                    style={{
-                      backgroundColor: t.badgeBg,
-                      color: t.accentColor,
-                      border: `1px solid ${t.badgeBorder}`
-                    }}
-                  >
-                    01
+              {CAPABILITIES.map((item) => (
+                <div
+                  key={item.num}
+                  className="offering-card p-5 rounded-2xl transition-all duration-300 space-y-3 group cursor-pointer hover:-translate-y-2 hover:shadow-xl"
+                  style={{
+                    backgroundColor: t.subCardBg,
+                    border: `1px solid ${t.subCardBorder}`
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.backgroundColor = t.subCardHoverBg;
+                    e.currentTarget.style.borderColor = t.subCardHoverBorder;
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.backgroundColor = t.subCardBg;
+                    e.currentTarget.style.borderColor = t.subCardBorder;
+                  }}
+                >
+                  <div className="flex items-center gap-3">
+                    <div
+                      className="w-9 h-9 rounded-lg transition-all duration-300 flex items-center justify-center font-bold text-xs shadow-xs group-hover:scale-110 group-hover:rotate-3"
+                      style={{
+                        backgroundColor: t.badgeBg,
+                        color: t.accentColor,
+                        border: `1px solid ${t.badgeBorder}`
+                      }}
+                    >
+                      {item.num}
+                    </div>
+                    <h3 className="font-serif text-base font-bold transition-colors m-0" style={{ color: t.headingColor }}>
+                      {item.title}
+                    </h3>
                   </div>
-                  <h3 className="font-serif text-base font-bold transition-colors m-0" style={{ color: t.headingColor }}>
-                    Festivals &amp; Celebrations
-                  </h3>
+                  <p className="text-xs leading-relaxed m-0 transition-colors" style={{ color: t.subTextColor }}>
+                    {item.description}
+                  </p>
                 </div>
-                <p className="text-xs leading-relaxed m-0 transition-colors" style={{ color: t.subTextColor }}>
-                  Diwali gourmet boxes, New Year luxury hampers, Rakhi collections, and celebratory holiday baskets curated with traditional grace.
-                </p>
-              </div>
-
-              {/* Card 02 */}
-              <div
-                className="offering-card p-5 rounded-2xl transition-all duration-300 space-y-3 group cursor-pointer hover:-translate-y-2 hover:shadow-xl"
-                style={{
-                  backgroundColor: t.subCardBg,
-                  border: `1px solid ${t.subCardBorder}`
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.backgroundColor = t.subCardHoverBg;
-                  e.currentTarget.style.borderColor = t.subCardHoverBorder;
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.backgroundColor = t.subCardBg;
-                  e.currentTarget.style.borderColor = t.subCardBorder;
-                }}
-              >
-                <div className="flex items-center gap-3">
-                  <div
-                    className="w-9 h-9 rounded-lg transition-all duration-300 flex items-center justify-center font-bold text-xs shadow-xs group-hover:scale-110 group-hover:rotate-3"
-                    style={{
-                      backgroundColor: t.badgeBg,
-                      color: t.accentColor,
-                      border: `1px solid ${t.badgeBorder}`
-                    }}
-                  >
-                    02
-                  </div>
-                  <h3 className="font-serif text-base font-bold transition-colors m-0" style={{ color: t.headingColor }}>
-                    Corporate &amp; Bulk Orders
-                  </h3>
-                </div>
-                <p className="text-xs leading-relaxed m-0 transition-colors" style={{ color: t.subTextColor }}>
-                  Executive welcome kits, client appreciation boxes, team rewards, and corporate summit favors featuring custom brand embossing.
-                </p>
-              </div>
-
-              {/* Card 03 */}
-              <div
-                className="offering-card p-5 rounded-2xl transition-all duration-300 space-y-3 group cursor-pointer hover:-translate-y-2 hover:shadow-xl"
-                style={{
-                  backgroundColor: t.subCardBg,
-                  border: `1px solid ${t.subCardBorder}`
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.backgroundColor = t.subCardHoverBg;
-                  e.currentTarget.style.borderColor = t.subCardHoverBorder;
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.backgroundColor = t.subCardBg;
-                  e.currentTarget.style.borderColor = t.subCardBorder;
-                }}
-              >
-                <div className="flex items-center gap-3">
-                  <div
-                    className="w-9 h-9 rounded-lg transition-all duration-300 flex items-center justify-center font-bold text-xs shadow-xs group-hover:scale-110 group-hover:rotate-3"
-                    style={{
-                      backgroundColor: t.badgeBg,
-                      color: t.accentColor,
-                      border: `1px solid ${t.badgeBorder}`
-                    }}
-                  >
-                    03
-                  </div>
-                  <h3 className="font-serif text-base font-bold transition-colors m-0" style={{ color: t.headingColor }}>
-                    Weddings &amp; Milestones
-                  </h3>
-                </div>
-                <p className="text-xs leading-relaxed m-0 transition-colors" style={{ color: t.subTextColor }}>
-                  Trousseau packaging, wedding invitation favors, bridesmaids &amp; groomsmen hampers customized with names and monograms.
-                </p>
-              </div>
-
-              {/* Card 04 */}
-              <div
-                className="offering-card p-5 rounded-2xl transition-all duration-300 space-y-3 group cursor-pointer hover:-translate-y-2 hover:shadow-xl"
-                style={{
-                  backgroundColor: t.subCardBg,
-                  border: `1px solid ${t.subCardBorder}`
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.backgroundColor = t.subCardHoverBg;
-                  e.currentTarget.style.borderColor = t.subCardHoverBorder;
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.backgroundColor = t.subCardBg;
-                  e.currentTarget.style.borderColor = t.subCardBorder;
-                }}
-              >
-                <div className="flex items-center gap-3">
-                  <div
-                    className="w-9 h-9 rounded-lg transition-all duration-300 flex items-center justify-center font-bold text-xs shadow-xs group-hover:scale-110 group-hover:rotate-3"
-                    style={{
-                      backgroundColor: t.badgeBg,
-                      color: t.accentColor,
-                      border: `1px solid ${t.badgeBorder}`
-                    }}
-                  >
-                    04
-                  </div>
-                  <h3 className="font-serif text-base font-bold transition-colors m-0" style={{ color: t.headingColor }}>
-                    Hand Bags &amp; Carry Bags
-                  </h3>
-                </div>
-                <p className="text-xs leading-relaxed m-0 transition-colors" style={{ color: t.subTextColor }}>
-                  Durable, reusable luxury carry bags and handcrafted lifestyle tote bags for corporate events and celebration distributions.
-                </p>
-              </div>
-
-              {/* Card 05 */}
-              <div
-                className="offering-card p-5 rounded-2xl transition-all duration-300 space-y-3 group cursor-pointer hover:-translate-y-2 hover:shadow-xl"
-                style={{
-                  backgroundColor: t.subCardBg,
-                  border: `1px solid ${t.subCardBorder}`
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.backgroundColor = t.subCardHoverBg;
-                  e.currentTarget.style.borderColor = t.subCardHoverBorder;
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.backgroundColor = t.subCardBg;
-                  e.currentTarget.style.borderColor = t.subCardBorder;
-                }}
-              >
-                <div className="flex items-center gap-3">
-                  <div
-                    className="w-9 h-9 rounded-lg transition-all duration-300 flex items-center justify-center font-bold text-xs shadow-xs group-hover:scale-110 group-hover:rotate-3"
-                    style={{
-                      backgroundColor: t.badgeBg,
-                      color: t.accentColor,
-                      border: `1px solid ${t.badgeBorder}`
-                    }}
-                  >
-                    05
-                  </div>
-                  <h3 className="font-serif text-base font-bold transition-colors m-0" style={{ color: t.headingColor }}>
-                    Keychains &amp; Accessories
-                  </h3>
-                </div>
-                <p className="text-xs leading-relaxed m-0 transition-colors" style={{ color: t.subTextColor }}>
-                  Metallic &amp; leatherette premium keychains, executive cardholders, and customized utility gifts with fine engraving.
-                </p>
-              </div>
-
-              {/* Card 06 */}
-              <div
-                className="offering-card p-5 rounded-2xl transition-all duration-300 space-y-3 group cursor-pointer hover:-translate-y-2 hover:shadow-xl"
-                style={{
-                  backgroundColor: t.subCardBg,
-                  border: `1px solid ${t.subCardBorder}`
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.backgroundColor = t.subCardHoverBg;
-                  e.currentTarget.style.borderColor = t.subCardHoverBorder;
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.backgroundColor = t.subCardBg;
-                  e.currentTarget.style.borderColor = t.subCardBorder;
-                }}
-              >
-                <div className="flex items-center gap-3">
-                  <div
-                    className="w-9 h-9 rounded-lg transition-all duration-300 flex items-center justify-center font-bold text-xs shadow-xs group-hover:scale-110 group-hover:rotate-3"
-                    style={{
-                      backgroundColor: t.badgeBg,
-                      color: t.accentColor,
-                      border: `1px solid ${t.badgeBorder}`
-                    }}
-                  >
-                    06
-                  </div>
-                  <h3 className="font-serif text-base font-bold transition-colors m-0" style={{ color: t.headingColor }}>
-                    Desk Sets &amp; Table Calendars
-                  </h3>
-                </div>
-                <p className="text-xs leading-relaxed m-0 transition-colors" style={{ color: t.subTextColor }}>
-                  Gold-foiled desk calendars, bespoke planner sets, and luxury stationery crafted to elevate workspaces year-round.
-                </p>
-              </div>
-
+              ))}
             </div>
           </section>
 
-          {/* 5. Founder's Philosophy Quote */}
+          {/* 5. Our Philosophy & Sign-Off */}
           <section
             id="founder-quote-section"
             className="relative text-center max-w-4xl mx-auto py-10 px-6 sm:px-12 rounded-3xl shadow-xl transition-all duration-500"
@@ -797,12 +473,19 @@ export default function AboutPage() {
             >
               <Quote className="w-5 h-5" />
             </div>
+            <p className="text-xs uppercase tracking-[0.2em] font-bold mb-3" style={{ color: t.quoteAccent }}>
+              Our Philosophy
+            </p>
             <blockquote className="font-serif text-xl sm:text-2xl italic font-medium leading-relaxed m-0 max-w-2xl mx-auto">
-              “A gift from Modi Creations is not just an item — it is a lasting sentiment of warmth, gratitude, and refined prestige.”
+              “Every idea deserves a Creative Touch, and Every Gift Deserves to Make an Impression.”
             </blockquote>
-            <div className="mt-4">
+            <p className="text-xs sm:text-sm opacity-90 mt-4 mb-0 flex items-center justify-center gap-1.5">
+              <CheckCircle2 className="w-4 h-4" style={{ color: t.quoteAccent }} />
+              <span>New Modi Enterprises — Transforming ideas into long-lasting impressions since 1993.</span>
+            </p>
+            <div className="mt-5 pt-4 border-t border-white/15">
               <span className="font-bold text-sm tracking-wide block transition-colors" style={{ color: t.quoteAccent }}>
-                Modi Creations Team
+                Thanking You.
               </span>
               <span className="text-xs opacity-75">
                 New Modi Enterprises • Patiala
